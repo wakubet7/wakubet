@@ -2,10 +2,10 @@
 // today's ticket and bookmaker of the month. Dates use YYYY-MM-DD.
 
 // Today's ticket on the hero. It is also shown automatically as the first booking code card.
-const TICKET = { bookmaker:"1xbet", date:"2026-11-30", bookingCode:"GHKNV", picks:[
-  {time:"20:30", league:"Serie A", home:"Lecce", away:"Atalanta", tip:"2 - Atalanta to Win", odds:1.85},
-  {time:"21:00", league:"Super Lig", home:"Besiktas", away:"Galatasaray", tip:"GG - Both Teams to Score - Yes", odds:1.50},
-  {time:"21:00", league:"Eliteserien", home:"Lillestrom", away:"HamKam", tip:"1 - Lillestrom to Win", odds:1.68}
+const TICKET = { bookmaker:"1xbet", date:"2026-12-01", bookingCode:"Z4ND8", picks:[
+  {time:"22:45", league:"DFB Pokal", home:"Bayern Munich", away:"Hertha BSC", tip:"GG - Both Teams to Score - Yes", odds:1.58},
+  {time:"23:00", league:"Coppa Italia", home:"Inter Milan", away:"Genoa", tip:"GG - Both Teams to Score - Yes", odds:2.06},
+  {time:"23:00", league:"Premier League", home:"Coventry", away:"Ipswich Town", tip:"GG - Both Teams to Score - Yes", odds:1.57}
 ]};
 
 // Bookmaker of the month
