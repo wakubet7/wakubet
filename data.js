@@ -161,22 +161,34 @@ const MAIN_LEAGUES = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1
 
 // Upcoming tips. confidence: 1–5. featured: true puts it on the hero betslip.
 const TIPS = [
-  {date:"2026-11-30", time:"16:00", league:"Algeria Ligue 1", home:"Biskra", away:"Rouisset", tip:"DC X2", odds:1.59, confidence:3},
-  {date:"2026-11-30", time:"16:00", league:"Algeria Ligue 1", home:"El Biar", away:"ASO Chlef", tip:"Over 1.5", odds:1.45, confidence:3},
-  {date:"2026-11-30", time:"17:00", league:"Efbet League", home:"Septemvri Sofia", away:"Levski Sofia", tip:"Levski Sofia to Win", odds:1.35, confidence:3},
-  {date:"2026-11-30", time:"19:00", league:"Super Lig", home:"Goztepe", away:"Trabzonspor", tip:"DC 12", odds:1.26, confidence:3},
-  {date:"2026-11-30", time:"20:30", league:"Serie A", home:"Lecce", away:"Atalanta", tip:"DC X2", odds:1.23, confidence:3},
-  {date:"2026-11-30", time:"21:00", league:"Super Lig", home:"Besiktas", away:"Galatasaray", tip:"DC X2", odds:1.59, confidence:3},
-  {date:"2026-11-30", time:"21:00", league:"Superliga", home:"Odense", away:"Nordsjaelland", tip:"DC 12", odds:1.23, confidence:3},
-  {date:"2026-11-30", time:"22:45", league:"Serie A", home:"Cagliari", away:"AC Milan", tip:"Over 1.5", odds:1.28, confidence:3},
-  {date:"2026-11-30", time:"23:00", league:"La Liga", home:"Espanyol", away:"Getafe", tip:"DC 1X", odds:1.22, confidence:3},
-  {date:"2026-11-30", time:"23:00", league:"Botola Pro 1", home:"IR Tanger", away:"Hassania Agadir", tip:"DC 1X", odds:1.28, confidence:3},
-  {date:"2026-11-30", time:"23:15", league:"Liga Portugal", home:"Benfica", away:"Famalicao", tip:"Benfica to Win", odds:1.18, confidence:3},
-  {date:"2026-11-30", time:"23:15", league:"Liga Portugal", home:"Casa Pia", away:"Braga", tip:"Over 1.5", odds:1.30, confidence:3}
+  {date:"2026-12-01", time:"21:00", league:"Copa del Rey", home:"Antequera", away:"Levante", tip:"DC 12", odds:1.21, confidence:3},
+  {date:"2026-12-01", time:"21:00", league:"Copa del Rey", home:"Reus FCR", away:"Racing Santander", tip:"Racing Santander to Win", odds:1.35, confidence:3},
+  {date:"2026-12-01", time:"21:30", league:"Copa del Rey", home:"Huesca", away:"Girona", tip:"DC X2", odds:1.23, confidence:3},
+  {date:"2026-12-01", time:"22:00", league:"Copa del Rey", home:"Albacete", away:"Las Palmas", tip:"DC 1X", odds:1.28, confidence:3},
+  {date:"2026-12-01", time:"22:00", league:"Copa del Rey", home:"Ponferradina", away:"Andorra", tip:"Over 1.5", odds:1.29, confidence:3},
+  {date:"2026-12-01", time:"23:00", league:"Premier League", home:"Coventry", away:"Ipswich Town", tip:"Over 1.5", odds:1.22, confidence:3},
+  {date:"2026-12-01", time:"23:00", league:"Coppa Italia", home:"Inter Milan", away:"Genoa", tip:"Inter Milan to Win", odds:1.23, confidence:3},
+  {date:"2026-12-01", time:"23:00", league:"Copa del Rey", home:"CD Extremadura", away:"Real Betis", tip:"Real Betis to Win", odds:1.35, confidence:3},
+  {date:"2026-12-01", time:"23:00", league:"Copa del Rey", home:"CE Europa", away:"Rayo Vallecano", tip:"Over 1.5", odds:1.20, confidence:3},
+  {date:"2026-12-01", time:"23:00", league:"Copa del Rey", home:"FC Cartagena", away:"Elche", tip:"DC X2", odds:1.27, confidence:3},
+  {date:"2026-12-01", time:"23:00", league:"Copa del Rey", home:"Numancia", away:"Athletic Bilbao", tip:"Athletic Bilbao to Win", odds:1.29, confidence:3},
+  {date:"2026-12-01", time:"23:00", league:"Copa del Rey", home:"Torrelavega", away:"Alaves", tip:"Alaves to Win", odds:1.33, confidence:3}
 ];
 
 // Settled tips. result: "won" | "lost" | "void"
 const RESULTS = [
+  {date:"2026-11-30", league:"Algeria Ligue 1", home:"Biskra", away:"Rouisset", tip:"DC X2", odds:1.59, score:"0-0", result:"won"},
+  {date:"2026-11-30", league:"Algeria Ligue 1", home:"El Biar", away:"ASO Chlef", tip:"Over 1.5", odds:1.45, score:"2-0", result:"won"},
+  {date:"2026-11-30", league:"Efbet League", home:"Septemvri Sofia", away:"Levski Sofia", tip:"Levski Sofia to Win", odds:1.35, score:"P-P", result:"void"},
+  {date:"2026-11-30", league:"Super Lig", home:"Goztepe", away:"Trabzonspor", tip:"DC 12", odds:1.26, score:"0-1", result:"won"},
+  {date:"2026-11-30", league:"Serie A", home:"Lecce", away:"Atalanta", tip:"DC X2", odds:1.23, score:"1-2", result:"won"},
+  {date:"2026-11-30", league:"Super Lig", home:"Besiktas", away:"Galatasaray", tip:"DC X2", odds:1.59, score:"1-1", result:"won"},
+  {date:"2026-11-30", league:"Superliga", home:"Odense", away:"Nordsjaelland", tip:"DC 12", odds:1.23, score:"2-1", result:"won"},
+  {date:"2026-11-30", league:"Serie A", home:"Cagliari", away:"AC Milan", tip:"Over 1.5", odds:1.28, score:"0-1", result:"lost"},
+  {date:"2026-11-30", league:"La Liga", home:"Espanyol", away:"Getafe", tip:"DC 1X", odds:1.22, score:"0-0", result:"won"},
+  {date:"2026-11-30", league:"Botola Pro 1", home:"IR Tanger", away:"Hassania Agadir", tip:"DC 1X", odds:1.28, score:"1-0", result:"won"},
+  {date:"2026-11-30", league:"Liga Portugal", home:"Benfica", away:"Famalicao", tip:"Benfica to Win", odds:1.18, score:"4-0", result:"won"},
+  {date:"2026-11-30", league:"Liga Portugal", home:"Casa Pia", away:"Braga", tip:"Over 1.5", odds:1.30, score:"1-1", result:"won"},
   {date:"2026-11-29", league:"Premier League", home:"Everton", away:"Liverpool", tip:"DC 12", odds:1.26, score:"1-1", result:"lost"},
   {date:"2026-11-29", league:"CAF Champions League", home:"Simba", away:"Orlando Pirates", tip:"DC 12", odds:1.35, score:"2-2", result:"lost"},
   {date:"2026-11-29", league:"Premier League", home:"Brighton", away:"Newcastle United", tip:"DC 12", odds:1.21, score:"0-1", result:"won"},
