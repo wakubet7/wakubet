@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -386,6 +386,106 @@ header{border-bottom:3px solid var(--card)}
 section{padding:44px 0}
 .head{margin-bottom:20px}
 @media (max-width:760px){section{padding:32px 0}.head{margin-bottom:16px}}
+
+/* v15: look upgrade */
+:root{--fill:#0E5A3A;--fill-2:#147A4F;--hero:#0E5A3A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fill:#1B6E48;--fill-2:#23845A;--hero:#0F3B28}}
+:root[data-theme="dark"]{--fill:#1B6E48;--fill-2:#23845A;--hero:#0F3B28}
+.hero{background:var(--hero)}
+.book .btn,.code button,.arch a,.botm .acts .btn,.bk-card .btn,.rv-head .acts .btn{background:var(--fill)}
+.book .btn:hover,.code button:hover,.arch a:hover,.bk-card .btn:hover{background:var(--fill-2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .book,:root:not([data-theme="light"]) .bk-card{border-color:var(--line)}}
+:root[data-theme="dark"] .book,:root[data-theme="dark"] .bk-card{border-color:var(--line)}
+.book.top{border-color:var(--pitch)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn-o{margin-left:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.badges:empty{display:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;white-space:nowrap}
+.badge b{font-weight:800}
+.badge.hot{background:var(--card);color:#13201A}
+.tb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 10px/1 "Barlow",sans-serif;color:#fff;background:hsl(var(--h) 52% 36%);margin-right:6px;vertical-align:-5px;letter-spacing:0}
+.sep{color:var(--muted);font-weight:400;margin:0 6px}
+td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
+@media (max-width:600px){.stats .num{font-size:clamp(28px,8.5vw,40px)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .slip .join{background:var(--fill)}}
+:root[data-theme="dark"] .slip .join{background:var(--fill)}
+.cd{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;font-weight:700;color:var(--pitch)}
+.cd::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;animation:cdp 1.6s infinite}
+.cd.live{color:var(--loss)}.cd.done{color:var(--muted)}.cd.done::before{animation:none}
+@keyframes cdp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.cd::before{animation:none}}
+.bk-more{display:none;margin-top:16px;text-align:center}
+.bk-more button{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+@media (max-width:760px){.books.clip .book:nth-child(n+4){display:none}.bk-more{display:block}}
+.arts{align-items:start}
+.art .cover{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.art:first-child .cover{aspect-ratio:21/9}
+.art .cover svg,.art .cover img{display:block;width:100%;height:100%;object-fit:cover}
+.reader .hero-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:8px 0 18px}
+.fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:40;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#1FA855;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fab.tg{background:#1E8FC7}
+.fab[hidden]{display:none}
+
+/* v17: bookmaker cards */
+.books{gap:20px}
+.book{border:1px solid var(--line)!important;border-radius:16px;background:var(--bg);box-shadow:0 1px 3px rgba(19,32,26,.06);transition:transform .2s,box-shadow .2s}
+.book:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(19,32,26,.14)}
+.book.top{border:2px solid var(--card)!important;box-shadow:0 10px 30px rgba(242,194,48,.22)}
+.book .bhead{position:relative;display:grid;place-items:center;height:120px;padding:0;overflow:hidden;background:radial-gradient(80% 120% at 85% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,var(--b1),var(--b2))}
+.book .bhead::after{content:"";position:absolute;right:-40px;bottom:-70px;width:170px;height:170px;border:2px solid rgba(255,255,255,.13);border-radius:50%}
+.book .bhead .logo-img{position:relative;z-index:1;width:150px;aspect-ratio:16/9;border-radius:10px;object-fit:cover;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.book .ribbon{position:absolute;top:12px;left:12px;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.book .body,.book.top .body{padding:18px 20px 20px}
+.book .row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.book .row1 h3{font-size:26px;margin:0}
+.rate{display:inline-flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}
+.st{position:relative;display:inline-block;color:var(--line);letter-spacing:1px;font-size:16px;line-height:1}
+.st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--card);font-style:normal;white-space:nowrap}
+.book .offer{margin:14px 0 8px;padding:10px 12px;border-left:0;border-radius:10px;background:rgba(242,194,48,.17);font-size:17px;line-height:1.35}
+.book .bhead{align-self:stretch;width:100%}
+.book .offer small{text-align:left;margin-top:0;display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.book .perks{margin:4px 0 14px}
+.book .perks li{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+.book .perks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(31,157,85,.15);color:var(--win);font-size:11px;margin-top:3px}
+@media (prefers-reduced-motion:reduce){.book{transition:none}.book:hover{transform:none}}
+/* v16: review page hero */
+.rv-head{position:relative;overflow:hidden;color:#fff;border-bottom:3px solid var(--card);background:
+  radial-gradient(55% 85% at 88% 0%,var(--bcg,rgba(26,108,199,.45)),transparent 70%),
+  radial-gradient(45% 70% at 0% 100%,rgba(242,194,48,.16),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 90px,transparent 90px 180px),
+  linear-gradient(160deg,#0A3322,#0E5A3A 55%,#08281B)}
+.rv-head::before{content:"";position:absolute;right:-120px;top:50%;width:380px;height:380px;border:2px solid rgba(255,255,255,.12);border-radius:50%;transform:translateY(-50%);pointer-events:none}
+.rv-head::after{content:"";position:absolute;top:0;bottom:0;right:70px;width:2px;background:rgba(255,255,255,.09);pointer-events:none}
+.rv-head .wrap{position:relative;z-index:1;padding-top:36px;padding-bottom:44px}
+.rv-head img{box-shadow:0 16px 34px rgba(0,0,0,.35);outline:2px solid rgba(255,255,255,.14);outline-offset:-2px}
+.rv-head .back{color:rgba(255,255,255,.78)}.rv-head .back:hover{color:#fff}
+.rv-head .rv-score small{color:rgba(255,255,255,.72)}
+.rv-head .rv-score .num{color:var(--card)}
+.rv-head .acts .code{background:#FFFDF6;border-color:var(--card)}
+.rv-head .acts .code span{color:#13201A}.rv-head .acts .code span small{color:#5C6B63}
+.rv-head .acts .code.none span{color:#5C6B63}
+.rv-head .acts .btn{background:var(--card);color:#13201A}.rv-head .acts .btn:hover{background:#ffd24a}
+@media (max-width:760px){.rv-head::before{width:260px;height:260px;right:-130px}.rv-head::after{display:none}}
+
+@media (max-width:600px){
+  .scroll table{min-width:0}
+  #tips thead,#resScroll thead{display:none}
+  #tipRows tr,#resRows tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  #tipRows td,#resRows td{padding:0;border:0}
+  #tipRows td.empty,#resRows td.empty{grid-column:1/-1;padding:20px 0}
+  #tipRows td:nth-child(2),#resRows td:nth-child(2){grid-column:1/4;grid-row:1}
+  #tipRows td:nth-child(1){grid-column:1;grid-row:2;font-size:14px;font-weight:700}
+  #tipRows td:nth-child(1) .dt{display:none}
+  #tipRows td:nth-child(3){grid-column:2;grid-row:2}
+  #tipRows td:nth-child(4){grid-column:4;grid-row:1/3;font-size:26px}
+  #tipRows td:nth-child(5){grid-column:3;grid-row:2}
+  #resRows td:nth-child(6){grid-column:4;grid-row:1;justify-self:end}
+  #resRows td:nth-child(1){grid-column:1;grid-row:2;font-size:14px;color:var(--muted)}
+  #resRows td:nth-child(3){grid-column:2;grid-row:2;font-size:15px}
+  #resRows td:nth-child(4){grid-column:3;grid-row:2;font-size:18px}
+  #resRows td:nth-child(5){grid-column:4;grid-row:2;justify-self:end;font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -413,8 +513,9 @@ section{padding:44px 0}
       <div>
         <h1>Get the Tips, Pick the Right Bookie</h1>
         <p>Every pick is posted before kick-off and every result stays on the page, wins and losses. Check the numbers, then choose your bet.</p>
+        <div class="badges" id="heroBadges"></div>
         <div class="record" id="heroRecord"></div>
-        <a class="btn btn-y" href="#tips">See today's tips</a><a class="btn btn-o" href="#performance">Check the record</a>
+        <div class="cta"><a class="btn btn-y" href="#tips">See today's tips</a><a class="btn btn-o" href="#performance">Check the record</a></div>
       </div>
       <div class="slip" id="slip" aria-label="Today's ticket"></div>
     </div>
@@ -485,7 +586,8 @@ section{padding:44px 0}
   <section id="bookmakers">
     <div class="wrap">
       <div class="head"><div><h2>Where to place your bets</h2><p>Six bookmakers I use and recommend. Copy the promo code before you register to get the welcome bonus. Signing up through these links supports this site at no extra cost to you.</p></div></div>
-      <div class="books" id="books"></div>
+      <div class="books clip" id="books"></div>
+      <div class="bk-more" id="booksMore"><button class="btn" type="button" aria-expanded="false">Show all bookmakers</button></div>
     </div>
   </section>
 
@@ -519,6 +621,7 @@ section{padding:44px 0}
 
 <dialog id="reader"><div class="reader" id="readerBody"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="fab" id="fab" hidden target="_blank" rel="noopener"></a>
 
 <script>/* load fresh data on every visit (bypasses the 7-day CDN/browser cache on .js files) */
 (function(){var v=Math.floor(Date.now()/60000);document.write('<script src="data.js?v='+v+'"><\/script><script src="articles.js?v='+v+'"><\/script>');})();</script>
@@ -641,6 +744,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const fmtDate = (d,opt={day:"numeric",month:"short"}) => new Date(d+"T12:00:00").toLocaleDateString("en-GB",opt);
 const profitOf = r => r.result==="won" ? r.odds-1 : r.result==="lost" ? -1 : 0;
 const sign = n => (n>0?"+":"")+n.toFixed(2);
+const vs = (a,b) => `${esc(a)}<span class="sep">vs</span>${esc(b)}`;
 const BM = Object.fromEntries(BOOKMAKERS.map(b=>[b.id,b]));
 
 // copy to clipboard
@@ -669,10 +773,21 @@ const hit = settled.length ? won/settled.length*100 : 0;
 const roi = RESULTS.length ? profit/RESULTS.length*100 : 0;
 const avgOdds = RESULTS.reduce((a,r)=>a+r.odds,0)/(RESULTS.length||1);
 
-$("#heroRecord").innerHTML = `
-  <div><span class="num">${hit.toFixed(0)}%</span><small>Hit rate</small></div>
-  <div><span class="num">${won}–${lost}</span><small>Won–lost</small></div>
-  <div><span class="num">${sign(profit)}u</span><small>Profit, 1 unit per tip</small></div>`;
+(function(){
+  const m=((TIPS[0]&&TIPS[0].date)||(RESULTS[0]&&RESULTS[0].date)||"").slice(0,7);
+  const mr=RESULTS.filter(r=>r.date.slice(0,7)===m), useM=mr.some(r=>r.result!=="void"), R=useM?mr:RESULTS;
+  const w=R.filter(r=>r.result==="won").length, l=R.filter(r=>r.result==="lost").length, p=R.reduce((a,r)=>a+profitOf(r),0), h=(w+l)?w/(w+l)*100:0;
+  const mn=useM?new Date(m+"-15T12:00:00").toLocaleDateString("en-GB",{month:"long"}):"All-time";
+  $("#heroRecord").innerHTML = `
+  <div><span class="num">${h.toFixed(0)}%</span><small>${mn} hit rate</small></div>
+  <div><span class="num">${w}–${l}</span><small>${mn} won–lost</small></div>
+  <div><span class="num">${sign(p)}u</span><small>${mn} profit, 1 unit per tip</small></div>`;
+  let streak=0; for(const r of RESULTS){ if(r.result==="void") continue; if(r.result==="won") streak++; else break; }
+  const last=RESULTS[0]&&RESULTS[0].date, day=RESULTS.filter(r=>r.date===last);
+  const dw=day.filter(r=>r.result==="won").length, dl=day.filter(r=>r.result==="lost").length;
+  $("#heroBadges").innerHTML = (streak>=3?`<span class="badge hot"><b>${streak}</b> wins in a row</span>`:"")
+    + (last?`<span class="badge">${fmtDate(last,{weekday:"short",day:"numeric",month:"short"})}: <b>${dw} won</b> · ${dl} lost</span>`:"");
+})();
 
 // betslip
 (function(){
@@ -682,11 +797,24 @@ $("#heroRecord").innerHTML = `
   $("#slip").innerHTML = `
     <h2>Today's ticket <span>${fmtDate(feat[0].date,{weekday:"short",day:"numeric",month:"short"})}</span></h2>
     ${bk?`<div class="built">Built on <img src="${LOGOS[bk.id]}" alt="${esc(bk.name)}"></div>`:""}
-    <ul>${feat.map(t=>`<li><b>${esc(t.home)} - ${esc(t.away)}</b><span class="odd">${t.odds.toFixed(2)}</span><em>${t.time?`<span class="tm">${esc(t.time)}</span> · `:""}${esc(t.tip)}</em></li>`).join("")}</ul>
+    <div class="cd" id="cd" role="status"></div>
+    <ul>${feat.map(t=>`<li><b>${vs(t.home,t.away)}</b><span class="odd">${t.odds.toFixed(2)}</span><em>${t.time?`<span class="tm">${esc(t.time)}</span> · `:""}${esc(t.tip)}</em></li>`).join("")}</ul>
     <div class="total"><span>Total odds</span><span class="num">${total.toFixed(2)}</span></div>
     ${TICKET.bookingCode?`<div class="booking"><span class="lbl">Booking code: paste it into the ${esc(bk?bk.name:"")} betslip to load this ticket</span>${codeBox(TICKET.bookingCode,"Booking code")}</div>`:""}
     ${bk?`<a class="btn join" href="${esc(bk.link)}" target="_blank" rel="sponsored noopener">Join ${esc(bk.name)} to bet this ticket</a>
     ${bk.promo?`<p class="promo-line">Use promo code <b data-copy="${esc(bk.promo)}" role="button" tabindex="0">${esc(bk.promo)}</b> for your welcome bonus</p>`:""}`:""}`;
+})();
+
+// countdown to the first kick-off of today's ticket (times are East Africa Time)
+(function(){
+  const el=$("#cd"); if(!el) return;
+  const ts=(TICKET.picks||[]).filter(p=>/^\d{1,2}:\d{2}$/.test(p.time||"")).map(p=>Date.parse(`${TICKET.date}T${p.time.padStart(5,"0")}:00+03:00`)).filter(n=>!isNaN(n)).sort((a,b)=>a-b);
+  if(!ts.length){ el.remove(); return; }
+  const tick=()=>{ const now=Date.now(), d=ts[0]-now;
+    if(d>0){ const h=Math.floor(d/3.6e6), mi=Math.floor(d%3.6e6/6e4); el.className="cd"; el.textContent=`First match kicks off in ${h?h+"h ":""}${mi}m`; }
+    else if(now<ts[ts.length-1]+2*3.6e6){ el.className="cd live"; el.textContent="Ticket in play"; }
+    else { el.className="cd done"; el.textContent="All matches have finished"; } };
+  tick(); setInterval(tick,30000);
 })();
 
 // bookmaker of the month
@@ -724,8 +852,8 @@ function drawTips(league=tipLeague){
   const all = TIPS.filter(t=>inGroup(t,league)), rows = tipsOpen ? all : all.slice(0,TIPS_LIMIT);
   expandBtn($("#tipMoreWrap"), $("#tipMoreBtn"), all.length, TIPS_LIMIT, tipsOpen, "tips");
   $("#tipRows").innerHTML = rows.length ? rows.map(t=>`<tr>
-    <td>${fmtDate(t.date,{weekday:"short",day:"numeric",month:"short"})}<br><span style="color:var(--muted);font-size:14px">${esc(t.time)}</span></td>
-    <td class="match"><b>${esc(t.home)} - ${esc(t.away)}</b><span>${esc(t.league)}</span></td>
+    <td><span class="dt">${fmtDate(t.date,{weekday:"short",day:"numeric",month:"short"})}<br></span><span style="color:var(--muted);font-size:14px">${esc(t.time)}</span></td>
+    <td class="match"><b>${vs(t.home,t.away)}</b><span>${esc(t.league)}</span></td>
     <td><b>${esc(t.tip)}</b></td><td class="odds">${t.odds.toFixed(2)}</td><td>${confBars(t.confidence)}</td></tr>`).join("")
     : `<tr><td colspan="5" class="empty">No tips for this league yet. Try another filter.</td></tr>`;
 }
@@ -755,7 +883,7 @@ function drawResults(){
   $("#resScroll").scrollTop=0;
   $("#resRows").innerHTML = rows.map(r=>`<tr>
     <td>${fmtDate(r.date)}</td>
-    <td class="match"><b>${esc(r.home)} - ${esc(r.away)}</b><span>${esc(r.league)}</span></td>
+    <td class="match"><b>${vs(r.home,r.away)}</b><span>${esc(r.league)}</span></td>
     <td>${esc(r.tip)}</td><td class="odds">${r.odds.toFixed(2)}</td>
     <td class="score">${esc(r.score)}</td><td><span class="pill ${r.result}">${r.result[0].toUpperCase()+r.result.slice(1)}</span></td></tr>`).join("")
     || `<tr><td colspan="6" class="empty">No settled tips ${resLeague==="All"?"yet this month":"for this league this month"}.</td></tr>`;
@@ -771,7 +899,7 @@ const PR = MONTH_RESULTS, pSet = PR.filter(r=>r.result!=="void");
 const pWon = PR.filter(r=>r.result==="won").length, pLost = PR.filter(r=>r.result==="lost").length;
 const pProfit = PR.reduce((a,r)=>a+profitOf(r),0), pHit = pSet.length ? pWon/pSet.length*100 : 0;
 const pRoi = PR.length ? pProfit/PR.length*100 : 0, pAvg = PR.reduce((a,r)=>a+r.odds,0)/(PR.length||1);
-$("#perfIntro").textContent = `Performance for ${monthName(CUR_MONTH)}. Profit is counted in units: 1 unit staked on every tip. A win pays odds minus 1, a loss costs 1, a void returns the stake.`;
+$("#perfIntro").textContent = `Performance for ${monthName(CUR_MONTH)}. Profit is counted in units: 1 unit staked on every tip. A win pays odds minus 1, a loss costs 1, a void returns the stake. All-time record: ${hit.toFixed(0)}% hit rate (${won}–${lost}), ${sign(profit)}u.`;
 $("#stats").innerHTML = `
   <div><span class="num">${PR.length}</span><small>Tips settled this month</small></div>
   <div><span class="num">${pHit.toFixed(1)}%</span><small>Hit rate (${pWon} won, ${pLost} lost)</small></div>
@@ -831,28 +959,41 @@ phoneMQ.addEventListener ? phoneMQ.addEventListener("change",drawBkr) : phoneMQ.
 $("#bkrMoreBtn").onclick=()=>{ bkrOpen=!bkrOpen; drawBkr(); if(!bkrOpen) $("#booking-results").scrollIntoView(); };
 
 // bookmaker cards
-$("#books").innerHTML = BOOKMAKERS.map(b=>`<article class="book ${b.top?"top":""}">
-  ${b.top?'<span class="ribbon">My top pick</span>':""}
+const BRAND_BG = {"1xbet":["#0A2F6B","#1A6CC7"],"betway":["#0B0B0B","#0F5E2A"],"1win":["#0B1433","#2348B8"],"betwinner":["#0B2A1C","#1F7A4F"],"melbet":["#121212","#7A5E00"],"paripesa":["#071E3D","#1B5E9E"]};
+$("#books").innerHTML = BOOKMAKERS.map(b=>{ const bg=BRAND_BG[b.id]||["#0E5A3A","#147A4F"]; return `<article class="book ${b.top?"top":""}" style="--b1:${bg[0]};--b2:${bg[1]}">
+  <a class="bhead" href="#review-${b.id}" aria-label="${esc(b.name)} review">${b.top?'<span class="ribbon">My top pick</span>':""}<img class="logo-img" src="${LOGOS[b.id]}" alt="${esc(b.name)} logo" loading="lazy"></a>
   <div class="body">
-    <div class="row1"><div><h3>${esc(b.name)}</h3><span class="stars"><b>${b.rating.toFixed(1)}</b> / 5 rating</span></div>
-      <a class="logo-link" href="#review-${b.id}" aria-label="${esc(b.name)} review"><img class="logo-img" src="${LOGOS[b.id]}" alt="${esc(b.name)} logo" loading="lazy"></a></div>
-    <p class="offer">${esc(b.offer)}</p>
+    <div class="row1"><h3>${esc(b.name)}</h3><span class="rate" aria-label="Rated ${b.rating.toFixed(1)} out of 5"><span class="st" aria-hidden="true"><i style="width:${(b.rating/5*100).toFixed(0)}%">★★★★★</i>★★★★★</span><b>${b.rating.toFixed(1)}</b></span></div>
+    <p class="offer"><small>Welcome offer</small>${esc(b.offer)}</p>
     <ul class="perks">${b.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
     ${codeBox(b.promo)}
     <a class="btn" href="${esc(b.link)}" target="_blank" rel="sponsored noopener">Join ${esc(b.name)}</a>
     <div class="links"><a href="#review-${b.id}">Read ${esc(b.name)} review</a><small>18+ · T&Cs apply</small></div>
-  </div></article>`).join("");
+  </div></article>`; }).join("");
+(function(){ const b=$("#booksMore button"), list=$("#books"); b.textContent=`Show all ${BOOKMAKERS.length} bookmakers`;
+  b.onclick=()=>{ const open=list.classList.toggle("clip")===false; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer":`Show all ${BOOKMAKERS.length} bookmakers`; if(!open) $("#bookmakers").scrollIntoView(); }; })();
 $("#footReviews").innerHTML = "Reviews: " + BOOKMAKERS.map(b=>`<a href="#review-${b.id}">${esc(b.name)}</a>`).join(" · ");
 
 // articles
+function cover(cat){
+  const pal={"Beginner guide":["#0E5A3A","#147A4F"],"Money":["#1C2B23","#2C4237"],"Strategy":["#6E2420","#8E332D"],"Markets":["#0A3D8F","#1552B5"]}[cat]||["#0E5A3A","#147A4F"];
+  const y="#F2C230", w="#FFFFFF";
+  const motif={
+    "Beginner guide":`<g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" text-anchor="middle"><rect x="70" y="58" width="80" height="64" rx="8" fill="${w}"/><text x="110" y="102" font-size="34" fill="${pal[0]}">2.10</text><rect x="170" y="58" width="80" height="64" rx="8" fill="${y}"/><text x="210" y="102" font-size="34" fill="#13201A">1.85</text></g>`,
+    "Money":`<g>${[0,1,2,3,4].map(i=>`<ellipse cx="130" cy="${128-i*13}" rx="38" ry="11" fill="${y}" stroke="#B88E12" stroke-width="2"/>`).join("")}${[0,1,2].map(i=>`<ellipse cx="200" cy="${128-i*13}" rx="38" ry="11" fill="${y}" stroke="#B88E12" stroke-width="2"/>`).join("")}</g>`,
+    "Strategy":`<g><rect x="105" y="34" width="110" height="116" rx="6" fill="${w}"/>${[0,1,2,3,4].map(i=>`<rect x="120" y="${52+i*19}" width="58" height="7" rx="3" fill="#C9D3CE"/><path d="${i<3?`M189 ${56+i*19}l4 4 8-9`:`M190 ${51+i*19}l9 9m0-9l-9 9`}" fill="none" stroke="${i<3?"#1F9D55":"#D23B3B"}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g>`,
+    "Markets":`<g fill="none" stroke="${w}" stroke-width="3"><path d="M80 140V60h160v80"/><path d="M80 60l20 18h120l20-18M100 78v62M220 78v62" stroke-opacity=".5"/></g><circle cx="205" cy="118" r="18" fill="${w}"/><path d="M205 104l8 6-3 9h-10l-3-9z" fill="#13201A"/><text x="98" y="122" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="30" fill="${y}">O/U</text>`
+  }[cat]||"";
+  return `<span class="cover" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${pal[0]}"/>${[0,1,2,3].map(i=>`<rect x="${i*80+40}" width="40" height="180" fill="${pal[1]}"/>`).join("")}<circle cx="300" cy="20" r="70" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>${motif}</svg></span>`;
+}
 $("#arts").innerHTML = ARTICLES.map((a,i)=>`<article class="art">
-  <span class="cat">${esc(a.cat)}</span><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p>
+  ${a.img?`<span class="cover"><img src="${esc(a.img)}" alt="" loading="lazy"></span>`:cover(a.cat)}<span class="cat">${esc(a.cat)}</span><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p>
   <button data-i="${i}">Read article (${a.mins} min)</button></article>`).join("");
 const dlg=$("#reader");
 $("#arts").addEventListener("click",e=>{
   const b=e.target.closest("button[data-i]"); if(!b)return; const a=ARTICLES[b.dataset.i];
   $("#readerBody").innerHTML=`<button class="close" aria-label="Close article">×</button><span class="cat" style="color:var(--pitch);font-weight:700">${esc(a.cat)}</span>
-    <h2>${esc(a.title)}</h2><div class="meta">${fmtDate(a.date,{day:"numeric",month:"long",year:"numeric"})}, ${a.mins} min read</div>${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}`;
+    <h2>${esc(a.title)}</h2><div class="meta">${fmtDate(a.date,{day:"numeric",month:"long",year:"numeric"})}, ${a.mins} min read</div>${a.img?`<img class="hero-img" src="${esc(a.img)}" alt="">`:""}${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}`;
   titleCaseAll($("#readerBody")); $("#readerBody .close").onclick=()=>dlg.close(); dlg.showModal();
 });
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
@@ -896,7 +1037,7 @@ function renderReview(b){
   const avg = Object.values(b.scores).reduce((a,v)=>a+v,0)/Object.keys(b.scores).length;
   const join = `<a class="btn" href="${esc(b.link)}" target="_blank" rel="sponsored noopener">Join ${esc(b.name)}</a>`;
   return `
-  <div class="rv-head"><div class="wrap">
+  <div class="rv-head" style="--bcg:${({"1xbet":"rgba(26,108,199,.55)","betway":"rgba(0,168,38,.35)","1win":"rgba(31,91,255,.5)","betwinner":"rgba(242,194,48,.35)","melbet":"rgba(246,196,0,.4)","paripesa":"rgba(45,156,219,.45)"})[b.id]||"rgba(26,108,199,.45)"}"><div class="wrap">
     <img src="${LOGOS[b.id]}" alt="${esc(b.name)} logo">
     <div>
       <a class="back" href="#bookmakers">← All bookmakers</a>
@@ -954,6 +1095,24 @@ function route(){
 window.addEventListener("hashchange", route);
 route();
 titleCaseAll();
+
+// dark mode: use the light logo in the header
+(function(){
+  const img=$(".logo img"), lightSrc=$(".foot-logo")&&$(".foot-logo").src, darkSrc=img&&img.src, root=document.documentElement;
+  if(!img||!lightSrc) return;
+  const mq=window.matchMedia("(prefers-color-scheme:dark)");
+  const set=()=>{ const t=root.getAttribute("data-theme"); img.src=(t==="dark"||(t!=="light"&&mq.matches))?lightSrc:darkSrc; };
+  set(); mq.addEventListener?mq.addEventListener("change",set):mq.addListener(set);
+  new MutationObserver(set).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+})();
+
+// floating join button: put your channel links here to show it
+const CHANNELS = { whatsapp:"", telegram:"" };
+(function(){
+  const f=$("#fab"), wa=CHANNELS.whatsapp, tg=CHANNELS.telegram; if(!f||(!wa&&!tg)) return;
+  f.href=wa||tg; if(!wa) f.classList.add("tg");
+  f.textContent=wa?"Join our WhatsApp channel":"Join our Telegram channel"; f.hidden=false;
+})();
 </script>
 <!-- pop-up ad (shown once per visit, a few seconds after the page loads) -->
 <style>
