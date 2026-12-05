@@ -2,10 +2,10 @@
 // today's ticket and bookmaker of the month. Dates use YYYY-MM-DD.
 
 // Today's ticket on the hero. It is also shown automatically as the first booking code card.
-const TICKET = { bookmaker:"1xbet", date:"2026-12-04", bookingCode:"J292B", picks:[
-  {time:"21:00", league:"Eliteserien", home:"Molde", away:"Viking", tip:"2 - Viking to Win", odds:1.85},
-  {time:"21:00", league:"Austrian Bundesliga", home:"Altach", away:"Salzburg", tip:"2 - Salzburg to Win", odds:1.72},
-  {time:"22:45", league:"Serie A", home:"Bologna", away:"AS Roma", tip:"GG - Both Teams to Score - Yes", odds:1.79}
+const TICKET = { bookmaker:"1xbet", date:"2026-12-05", bookingCode:"JZP22", picks:[
+  {time:"17:00", league:"Serie A", home:"Monza", away:"Como", tip:"2 - Como to Win", odds:1.50},
+  {time:"17:30", league:"Bundesliga", home:"RB Leipzig", away:"Mainz", tip:"1 - RB Leipzig to Win", odds:1.60},
+  {time:"18:00", league:"Premier League", home:"Aston Villa", away:"Crystal Palace", tip:"1 - Aston Villa to Win", odds:1.73}
 ]};
 
 // Bookmaker of the month
@@ -21,6 +21,7 @@ const BOOKING_CODES = [
 
 // Booking code results, newest first. result: "won" | "lost"
 const BOOKING_RESULTS = [
+  { bookmaker:"1xbet", date:"2026-12-04", games:3, odds:5.70, code:"J292B", result:"lost" },
   { bookmaker:"1xbet", date:"2026-12-03", games:3, odds:4.74, code:"QR131", result:"lost" },
   { bookmaker:"1xbet", date:"2026-12-02", games:3, odds:4.46, code:"M1HTY", result:"won" },
   { bookmaker:"1xbet", date:"2026-12-01", games:3, odds:5.11, code:"Z4ND8", result:"lost" },
@@ -164,22 +165,34 @@ const MAIN_LEAGUES = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1
 
 // Upcoming tips. confidence: 1–5. featured: true puts it on the hero betslip.
 const TIPS = [
-  {date:"2026-12-04", time:"15:40", league:"Saudi Pro League", home:"Neom FC", away:"Al Kholood", tip:"Over 1.5", odds:1.21, confidence:3},
-  {date:"2026-12-04", time:"18:15", league:"Saudi Pro League", home:"Al Ahli", away:"Al Faisaly", tip:"Al Ahli to Win", odds:1.21, confidence:3},
-  {date:"2026-12-04", time:"19:00", league:"CAF Confederation Cup", home:"Durban City", away:"Azam FC", tip:"DC 1X", odds:1.26, confidence:3},
-  {date:"2026-12-04", time:"20:00", league:"Super Lig", home:"Galatasaray", away:"Rizespor", tip:"Galatasaray to Win", odds:1.35, confidence:3},
-  {date:"2026-12-04", time:"20:30", league:"Saudi Pro League", home:"Al Nassr", away:"Al Qadsiah", tip:"DC 12", odds:1.24, confidence:3},
-  {date:"2026-12-04", time:"22:00", league:"CAF Champions League", home:"MC Alger", away:"Zamalek", tip:"DC 12", odds:1.31, confidence:3},
-  {date:"2026-12-04", time:"22:30", league:"Bundesliga", home:"Bayern Munich", away:"Paderborn", tip:"GG", odds:1.61, confidence:3},
-  {date:"2026-12-04", time:"22:45", league:"Ligue 1", home:"Toulouse", away:"PSG", tip:"PSG to Win", odds:1.47, confidence:3},
-  {date:"2026-12-04", time:"22:45", league:"Serie A", home:"Bologna", away:"AS Roma", tip:"DC 12", odds:1.25, confidence:3},
-  {date:"2026-12-04", time:"23:00", league:"La Liga", home:"Alaves", away:"Espanyol", tip:"Over 1.5", odds:1.34, confidence:3},
-  {date:"2026-12-04", time:"23:00", league:"Championship", home:"Sheffield United", away:"West Ham", tip:"Over 1.5", odds:1.30, confidence:3},
-  {date:"2026-12-04", time:"23:15", league:"Liga Portugal", home:"Sporting CP", away:"Maritimo", tip:"Sporting CP to Win", odds:1.16, confidence:3}
+  {date:"2026-12-05", time:"15:30", league:"Premier League", home:"Chelsea", away:"Liverpool", tip:"DC 12", odds:1.27, confidence:3},
+  {date:"2026-12-05", time:"17:00", league:"Serie A", home:"Monza", away:"Como", tip:"Como to Win", odds:1.48, confidence:3},
+  {date:"2026-12-05", time:"17:30", league:"Bundesliga", home:"Bayer Leverkusen", away:"B. Monchengladbach", tip:"Bayer Leverkusen to Win", odds:1.30, confidence:3},
+  {date:"2026-12-05", time:"17:30", league:"Bundesliga", home:"RB Leipzig", away:"Mainz", tip:"Over 2.5", odds:1.35, confidence:3},
+  {date:"2026-12-05", time:"18:00", league:"Premier League", home:"Aston Villa", away:"Crystal Palace", tip:"DC 12", odds:1.23, confidence:3},
+  {date:"2026-12-05", time:"18:00", league:"Premier League", home:"Bournemouth", away:"Hull City", tip:"Bournemouth to Win", odds:1.41, confidence:3},
+  {date:"2026-12-05", time:"18:00", league:"Premier League", home:"Leeds United", away:"Ipswich Town", tip:"Over 1.5", odds:1.23, confidence:3},
+  {date:"2026-12-05", time:"18:00", league:"Premier League", home:"Manchester United", away:"Coventry", tip:"DC 12", odds:1.20, confidence:3},
+  {date:"2026-12-05", time:"19:00", league:"CAF Champions League", home:"Club Africain", away:"Young Africans", tip:"DC 12", odds:1.30, confidence:3},
+  {date:"2026-12-05", time:"20:00", league:"Serie A", home:"Frosinone", away:"Inter Milan", tip:"Inter Milan to Win", odds:1.50, confidence:3},
+  {date:"2026-12-05", time:"20:30", league:"Premier League", home:"Nottingham Forest", away:"Brighton", tip:"Over 1.5", odds:1.28, confidence:3},
+  {date:"2026-12-05", time:"23:00", league:"Premier League", home:"Brentford", away:"Manchester City", tip:"DC 12", odds:1.27, confidence:3}
 ];
 
 // Settled tips. result: "won" | "lost" | "void"
 const RESULTS = [
+  {date:"2026-12-04", league:"Saudi Pro League", home:"Neom FC", away:"Al Kholood", tip:"Over 1.5", odds:1.21, score:"1-3", result:"won"},
+  {date:"2026-12-04", league:"Saudi Pro League", home:"Al Ahli", away:"Al Faisaly", tip:"Al Ahli to Win", odds:1.21, score:"2-1", result:"won"},
+  {date:"2026-12-04", league:"CAF Confederation Cup", home:"Durban City", away:"Azam FC", tip:"DC 1X", odds:1.26, score:"0-1", result:"lost"},
+  {date:"2026-12-04", league:"Super Lig", home:"Galatasaray", away:"Rizespor", tip:"Galatasaray to Win", odds:1.35, score:"3-2", result:"won"},
+  {date:"2026-12-04", league:"Saudi Pro League", home:"Al Nassr", away:"Al Qadsiah", tip:"DC 12", odds:1.24, score:"1-0", result:"won"},
+  {date:"2026-12-04", league:"CAF Champions League", home:"MC Alger", away:"Zamalek", tip:"DC 12", odds:1.31, score:"0-1", result:"won"},
+  {date:"2026-12-04", league:"Bundesliga", home:"Bayern Munich", away:"Paderborn", tip:"GG", odds:1.61, score:"1-0", result:"lost"},
+  {date:"2026-12-04", league:"Ligue 1", home:"Toulouse", away:"PSG", tip:"PSG to Win", odds:1.47, score:"0-2", result:"won"},
+  {date:"2026-12-04", league:"Serie A", home:"Bologna", away:"AS Roma", tip:"DC 12", odds:1.25, score:"1-0", result:"won"},
+  {date:"2026-12-04", league:"La Liga", home:"Alaves", away:"Espanyol", tip:"Over 1.5", odds:1.34, score:"2-2", result:"won"},
+  {date:"2026-12-04", league:"Championship", home:"Sheffield United", away:"West Ham", tip:"Over 1.5", odds:1.30, score:"1-1", result:"won"},
+  {date:"2026-12-04", league:"Liga Portugal", home:"Sporting CP", away:"Maritimo", tip:"Sporting CP to Win", odds:1.16, score:"3-2", result:"won"},
   {date:"2026-12-03", league:"Saudi Pro League", home:"Al Shabab", away:"Al Ettifaq", tip:"DC 12", odds:1.24, score:"1-0", result:"won"},
   {date:"2026-12-03", league:"Saudi Pro League", home:"Al Taawoun", away:"Abha", tip:"DC 12", odds:1.25, score:"2-1", result:"won"},
   {date:"2026-12-03", league:"Efbet League", home:"Levski Sofia", away:"Ludogorets", tip:"DC 12", odds:1.31, score:"0-1", result:"won"},
