@@ -366,7 +366,7 @@ header{border-bottom:3px solid var(--card)}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(9.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-9.5px) rotate(-45deg)}
-@media (max-width:760px){
+@media (max-width:1180px){
   .bar{flex-wrap:nowrap;height:60px;padding:0 12px 0 20px;gap:12px}
   .age{margin-left:auto}
   .burger{display:flex}
@@ -449,6 +449,17 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
 .book .perks li{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
 .book .perks li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(31,157,85,.15);color:var(--win);font-size:11px;margin-top:3px}
 @media (prefers-reduced-motion:reduce){.book{transition:none}.book:hover{transform:none}}
+
+/* v18: dark/light toggle */
+.theme-btn{flex:none;width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.theme-btn:hover{background:var(--soft)}
+.theme-btn:focus-visible{outline:3px solid var(--card);outline-offset:2px}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .sun{display:none}
+@media (min-width:1181px){nav{gap:2px}nav a{padding:8px 9px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-btn .sun{display:block}:root:not([data-theme="light"]) .theme-btn .moon{display:none}}
+:root[data-theme="dark"] .theme-btn .sun{display:block}:root[data-theme="dark"] .theme-btn .moon{display:none}
+@media (max-width:760px){.theme-btn{width:38px;height:38px}}
 /* v16: review page hero */
 .rv-head{position:relative;overflow:hidden;color:#fff;border-bottom:3px solid var(--card);background:
   radial-gradient(55% 85% at 88% 0%,var(--bcg,rgba(26,108,199,.45)),transparent 70%),
@@ -487,6 +498,7 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
   #resRows td:nth-child(5){grid-column:4;grid-row:2;justify-self:end;font-size:18px}
 }
 </style>
+<script>try{var wt=localStorage.getItem("wakubetTheme");if(wt==="dark"||wt==="light")document.documentElement.setAttribute("data-theme",wt)}catch(e){}</script>
 </head>
 <body>
 
@@ -503,6 +515,7 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
       <a href="contact.html">Contact</a>
     </nav>
     <span class="age" title="Adults only">18+</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Dark / light mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -1095,6 +1108,16 @@ function route(){
 window.addEventListener("hashchange", route);
 route();
 titleCaseAll();
+
+// dark/light toggle (remembers the visitor's choice)
+(function(){
+  const btn=$("#themeBtn"), root=document.documentElement, mq=window.matchMedia("(prefers-color-scheme:dark)");
+  if(!btn) return;
+  const cur=()=>{ const t=root.getAttribute("data-theme"); return t==="dark"||t==="light"?t:(mq.matches?"dark":"light"); };
+  const label=()=>btn.setAttribute("aria-label", cur()==="dark"?"Switch to light mode":"Switch to dark mode");
+  btn.onclick=()=>{ const n=cur()==="dark"?"light":"dark"; root.setAttribute("data-theme",n); try{localStorage.setItem("wakubetTheme",n);}catch(e){} label(); };
+  label(); mq.addEventListener?mq.addEventListener("change",label):mq.addListener(label);
+})();
 
 // dark mode: use the light logo in the header
 (function(){
