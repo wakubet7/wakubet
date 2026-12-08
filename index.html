@@ -157,6 +157,8 @@ td.odds{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px
 .art h3{font-size:28px;font-weight:700;margin:6px 0 10px}
 .art:first-child h3{font-size:40px}
 .art p{color:var(--muted);margin:0 0 14px}
+.art h3 a{text-decoration:none}.art h3 a:hover{text-decoration:underline}
+.art .read{margin-top:auto;align-self:start;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .art button{margin-top:auto;align-self:start;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 dialog{border:0;border-radius:12px;max-width:720px;width:calc(100% - 32px);padding:0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(10,20,15,.6)}
@@ -1002,9 +1004,10 @@ function cover(cat){
   }[cat]||"";
   return `<span class="cover" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${pal[0]}"/>${[0,1,2,3].map(i=>`<rect x="${i*80+40}" width="40" height="180" fill="${pal[1]}"/>`).join("")}<circle cx="300" cy="20" r="70" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>${motif}</svg></span>`;
 }
+const artUrl = a => "articles/" + a.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") + ".html";
 $("#arts").innerHTML = ARTICLES.map((a,i)=>`<article class="art">
-  ${a.img?`<span class="cover"><img src="${esc(a.img)}" alt="" loading="lazy"></span>`:cover(a.cat)}<span class="cat">${esc(a.cat)}</span><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p>
-  <button data-i="${i}">Read article (${a.mins} min)</button></article>`).join("");
+  <a href="${artUrl(a)}" tabindex="-1" aria-hidden="true">${a.img?`<span class="cover"><img src="${esc(a.img)}" alt="" loading="lazy"></span>`:cover(a.cat)}</a><span class="cat">${esc(a.cat)}</span><h3><a href="${artUrl(a)}">${esc(a.title)}</a></h3><p>${esc(a.excerpt)}</p>
+  <a class="read" href="${artUrl(a)}">Read article (${a.mins} min)</a></article>`).join("");
 const dlg=$("#reader");
 function artBody(b){ let h="", ul=false;
   for(const p of b){ if(p.startsWith("- ")){ if(!ul){h+="<ul>";ul=true;} h+=`<li>${esc(p.slice(2))}</li>`; continue; }
