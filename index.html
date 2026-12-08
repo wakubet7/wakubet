@@ -760,7 +760,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const fmtDate = (d,opt={day:"numeric",month:"short"}) => new Date(d+"T12:00:00").toLocaleDateString("en-GB",opt);
 const profitOf = r => r.result==="won" ? r.odds-1 : r.result==="lost" ? -1 : 0;
 const sign = n => (n>0?"+":"")+n.toFixed(2);
-const vs = (a,b) => `${esc(a)}<span class="sep">vs</span>${esc(b)}`;
+const vs = (a,b) => `${esc(a)} - ${esc(b)}`;
 const BM = Object.fromEntries(BOOKMAKERS.map(b=>[b.id,b]));
 
 // copy to clipboard

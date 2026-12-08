@@ -3,7 +3,7 @@
 
 // Today's ticket on the hero. It is also shown automatically as the first booking code card.
 const TICKET = { bookmaker:"1xbet", date:"2026-12-08", bookingCode:"GVKPH", picks:[
-  {time:"23:00", league:"Champions League", home:"Aston Villa", away:"PSG", tip:"2 - Paris Saint-Germain to Win", odds:1.97},
+  {time:"23:00", league:"Champions League", home:"Aston Villa", away:"PSG", tip:"2 - PSG to Win", odds:1.97},
   {time:"23:00", league:"Champions League", home:"AS Roma", away:"Sporting CP", tip:"GG - Both Teams to Score - Yes", odds:1.56},
   {time:"23:00", league:"Champions League", home:"Napoli", away:"Club Brugge", tip:"1 - Napoli to Win", odds:1.84}
 ]};
