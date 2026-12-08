@@ -502,6 +502,10 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
   #resRows td:nth-child(4){grid-column:3;grid-row:2;font-size:18px}
   #resRows td:nth-child(5){grid-column:4;grid-row:2;justify-self:end;font-size:18px}
 }
+/* v19: transparent card logos */
+.book .bhead .logo-img{width:auto;height:auto;max-width:64%;max-height:56px;aspect-ratio:auto;border-radius:0;object-fit:contain;background:none;box-shadow:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+.book .bhead.lt::after{border-color:rgba(0,0,0,.06)}
+.book.top .bhead{padding-top:24px}
 </style>
 <script>try{var wt=localStorage.getItem("wakubetTheme");if(wt==="dark"||wt==="light")document.documentElement.setAttribute("data-theme",wt)}catch(e){}</script>
 </head>
@@ -644,6 +648,7 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
 <script>/* load fresh data on every visit (bypasses the 7-day CDN/browser cache on .js files) */
 (function(){var v=Math.floor(Date.now()/60000);document.write('<script src="data.js?v='+v+'"><\/script><script src="articles.js?v='+v+'"><\/script>');})();</script>
 <script>
+const CARD_LOGOS = {"1xbet": "images/cards/1xbet.webp", "betway": "images/cards/betway.webp", "betwinner": "images/cards/betwinner.webp", "melbet": "images/cards/melbet.webp", "1win": "images/cards/1win.webp", "paripesa": "images/cards/paripesa.webp"};
 const LOGOS = {"1xbet": "images/1xbet.webp", "betway": "images/betway.webp", "betwinner": "images/betwinner.webp", "melbet": "images/melbet.webp", "1win": "images/1win.webp", "paripesa": "images/paripesa.webp"};
 
 /* =========================================================
@@ -977,9 +982,9 @@ phoneMQ.addEventListener ? phoneMQ.addEventListener("change",drawBkr) : phoneMQ.
 $("#bkrMoreBtn").onclick=()=>{ bkrOpen=!bkrOpen; drawBkr(); if(!bkrOpen) $("#booking-results").scrollIntoView(); };
 
 // bookmaker cards
-const BRAND_BG = {"1xbet":["#0A2F6B","#1A6CC7"],"betway":["#0B0B0B","#0F5E2A"],"1win":["#0B1433","#2348B8"],"betwinner":["#0B2A1C","#1F7A4F"],"melbet":["#121212","#7A5E00"],"paripesa":["#071E3D","#1B5E9E"]};
+const BRAND_BG = {"1xbet":["#FFFFFF","#CFE5FB"],"betway":["#5BE68A","#00A826"],"1win":["#0B1433","#1C3274"],"betwinner":["#0D1712","#1E2B25"],"melbet":["#FFFFFF","#D9D9D9"],"paripesa":["#FFFFFF","#D3DEFF"]};
 $("#books").innerHTML = BOOKMAKERS.map(b=>{ const bg=BRAND_BG[b.id]||["#0E5A3A","#147A4F"]; return `<article class="book ${b.top?"top":""}" style="--b1:${bg[0]};--b2:${bg[1]}">
-  <a class="bhead" href="#review-${b.id}" aria-label="${esc(b.name)} review">${b.top?'<span class="ribbon">My top pick</span>':""}<img class="logo-img" src="${LOGOS[b.id]}" alt="${esc(b.name)} logo" loading="lazy"></a>
+  <a class="bhead${["1xbet","melbet","paripesa"].includes(b.id)?" lt":""}" href="#review-${b.id}" aria-label="${esc(b.name)} review">${b.top?'<span class="ribbon">My top pick</span>':""}<img class="logo-img" src="${CARD_LOGOS[b.id]||LOGOS[b.id]}" alt="${esc(b.name)} logo" loading="lazy"></a>
   <div class="body">
     <div class="row1"><h3>${esc(b.name)}</h3><span class="rate" aria-label="Rated ${b.rating.toFixed(1)} out of 5"><span class="st" aria-hidden="true"><i style="width:${(b.rating/5*100).toFixed(0)}%">★★★★★</i>★★★★★</span><b>${b.rating.toFixed(1)}</b></span></div>
     <p class="offer"><small>Welcome offer</small>${esc(b.offer)}</p>
