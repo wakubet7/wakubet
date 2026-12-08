@@ -43,13 +43,56 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--soft)}
   nav.open{display:flex}nav a{padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font-size:18px}nav a:last-child{border-bottom:0}}
 .ahero{background:var(--pitch);color:#fff;position:relative;overflow:hidden}
 .ahero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 90px,rgba(255,255,255,.035) 90px 180px);pointer-events:none}
-.ahero .wrap{position:relative;max-width:820px;padding-top:28px;padding-bottom:30px}
+.ahero .wrap{position:relative;padding-top:28px;padding-bottom:30px}.ahero .in{max-width:760px}
 .crumbs{font-size:14px;color:rgba(255,255,255,.75);margin-bottom:14px}.crumbs a{color:#fff}
 .cat{display:inline-block;background:var(--card);color:#13201A;font-weight:700;font-size:13px;padding:3px 10px;border-radius:4px;margin-bottom:12px}
 .ahero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.3px;text-wrap:balance}
 .lede{font-size:19px;color:rgba(255,255,255,.88);margin:12px 0 0;max-width:40em}
 .meta{font-size:14px;color:rgba(255,255,255,.72);margin-top:14px}
-.article{max-width:820px;padding-top:26px;padding-bottom:20px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:start;padding-top:26px;padding-bottom:20px}
+.article{min-width:0;max-width:760px}
+aside{display:flex;flex-direction:column;gap:20px;min-width:0;align-self:stretch}
+@media (min-width:961px){aside .stick{position:sticky;top:84px}}
+@media (max-width:960px){aside .stick{order:-1}}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.box h3{font-size:22px;font-weight:800;margin:0 0 10px}
+.box .pad{padding:16px 18px 18px}
+.promo .bh{display:grid;place-items:center;height:110px;position:relative;overflow:hidden;background:radial-gradient(80% 120% at 85% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,var(--b1),var(--b2))}
+.promo .bh::after{content:"";position:absolute;right:-40px;bottom:-70px;width:170px;height:170px;border:2px solid rgba(255,255,255,.13);border-radius:50%}
+.promo .bh img{position:relative;z-index:1;width:140px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.promo .tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--card);color:#13201A;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.promo .nm{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.promo .nm h3{margin:0}
+.st{position:relative;display:inline-block;color:var(--line);letter-spacing:1px;font-size:15px;line-height:1}
+.st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--card);font-style:normal;white-space:nowrap}
+.rate{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.offer{margin:12px 0 8px;padding:10px 12px;border-radius:10px;background:rgba(242,194,48,.17);font-size:16px;line-height:1.35;font-weight:600}
+.offer small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.why{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.code{display:flex;border:2px dashed var(--pitch);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.code span{flex:1;padding:8px 12px;font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;letter-spacing:.5px;line-height:1.1}
+.code span small{display:block;font-family:"Barlow",sans-serif;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.code button{border:0;background:var(--pitch);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:0 16px;cursor:pointer;min-height:44px}
+.join{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--pitch);color:#fff;font-weight:700;text-decoration:none}
+.join:hover{background:var(--pitch-2)}
+.fine{display:block;text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
+.toc ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.4}.toc li{margin:0;padding:6px 0 6px 14px;border-left:2px solid var(--line)}.toc li:hover{border-left-color:var(--pitch)}
+.toc a{text-decoration:none;color:var(--ink)}.toc a:hover{color:var(--pitch);text-decoration:underline}
+.tk{background:#13201A;color:#fff;border:0}
+.tk h3{color:#fff}.tk .d{font-size:13px;color:#C9D3CE;margin:-6px 0 10px}
+.tk ul{list-style:none;margin:0 0 12px;padding:0;font-size:14px}
+.tk li{padding:8px 0;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.tk li b{font-weight:600}.tk li em{font-style:normal;color:#C9D3CE;font-size:13px;grid-column:1}.tk li span{grid-row:1/3;grid-column:2;align-self:center;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;color:var(--card)}
+.tk .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin-bottom:12px}
+.tk .tot b{font-family:"Barlow Condensed",sans-serif;font-size:28px;color:var(--card)}
+.tk .code{border-color:var(--card)}.tk .code span{color:#fff}.tk .code span small{color:#C9D3CE}.tk .code button{background:var(--card);color:#13201A}
+.tk .rec{font-size:13px;color:#C9D3CE;margin:10px 0 0}.tk .rec a{color:#fff;font-weight:700}
+.mini a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
+.mini a:first-of-type{border-top:0;padding-top:0}
+.mini img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.mini b{display:block;font-size:16px}.mini small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:28px}.article{max-width:none}.toc{display:none}}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
 .article .himg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 24px;box-shadow:0 10px 30px rgba(19,32,26,.12)}
 .article h2{font-size:28px;font-weight:800;margin:30px 0 8px}
 .article p{margin:0 0 16px;max-width:68ch}
@@ -57,7 +100,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 6px;padding-top:18px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .share a,.share button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
 .share a.wa{background:#1FA855;border-color:#1FA855;color:#fff}
-.cta{max-width:820px;margin:18px auto 0;padding:0 20px}
+.cta{max-width:1140px;margin:18px auto 0;padding:0 20px}
 .cta div{background:var(--card);border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .cta b{font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1.1}
 .cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--pitch);color:#fff;font-weight:700;text-decoration:none}
@@ -97,40 +140,41 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
   </div>
 </header>
 <main>
-<section class="ahero"><div class="wrap">
+<section class="ahero"><div class="wrap"><div class="in">
   <div class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#articles">Articles</a></div>
   <span class="cat">Money</span>
   <h1>Bankroll Management: The Rule That Keeps You in the Game</h1>
   <p class="lede">Even good tipsters lose runs of bets. A fixed betting budget, small equal stakes and a few simple limits are how you survive them and keep betting with a clear head.</p>
   <div class="meta">24 September 2026 · 7 min read · By Wakubet</div>
-</div></section>
-<article class="wrap article">
+</div></div></section>
+<div class="wrap layout">
+<article class="article">
   <img class="himg" src="../images/articles/bankroll.webp" alt="Bankroll Management: The Rule That Keeps You in the Game">
 <p>Most bettors spend their time on predictions and odds, and almost none on the money itself. Yet the way you manage your betting money decides how long you last far more than any single tip. Losing runs happen to everyone, including the best tipsters, so the goal is simple: make sure no bad week can ever empty your account.</p>
 <p>That money is your bankroll: an amount set aside only for betting, kept apart from rent, food, school fees and everything else you need to live on. Here are the rules that protect it.</p>
-<h2>Rule 1: Bet Only with Money You Can Afford to Lose</h2>
+<h2 id="rule-1-bet-only-with-money-you-can-afford-to-lose">Rule 1: Bet Only with Money You Can Afford to Lose</h2>
 <p>Your bankroll should come from spare money, the kind you would otherwise spend on entertainment. Never bet with money meant for bills or daily needs. When the stake is money you need, every loss hurts twice, and that pressure leads straight to bad decisions.</p>
-<h2>Rule 2: Fix Your Bankroll Before the Week or Month Starts</h2>
+<h2 id="rule-2-fix-your-bankroll-before-the-week-or-month-starts">Rule 2: Fix Your Bankroll Before the Week or Month Starts</h2>
 <p>Decide on one figure, for example $1,000 for the month, and treat it as the full amount available. Keep it separate from your personal money, ideally in its own bookmaker account or mobile money wallet. If it runs out, you stop until the next month. You never top it up in the middle of a bad run.</p>
-<h2>Rule 3: Stake a Small, Equal Share on Every Bet</h2>
+<h2 id="rule-3-stake-a-small-equal-share-on-every-bet">Rule 3: Stake a Small, Equal Share on Every Bet</h2>
 <p>Stake 1% to 3% of your bankroll on each bet, and never more than 5%. With $1,000, that is $10 to $30 per bet. It can feel slow, but it means ten losses in a row, which do happen, still leave most of your money in place.</p>
 <p>Compare that with staking 20% per bet. On $1,000 that is $200 a time, and five losers in a row, which is far from rare, would wipe out the whole bankroll.</p>
-<h2>Rule 4: Think in Units, Not Random Amounts</h2>
+<h2 id="rule-4-think-in-units-not-random-amounts">Rule 4: Think in Units, Not Random Amounts</h2>
 <p>A unit is your standard stake, for example 2% of the bankroll, or $20 on $1,000. Every bet is one unit. This removes the temptation to put more on a match because it &quot;feels certain&quot; and less on one you are unsure about. It is also how we report results on Wakubet: our profit figures assume 1 unit staked on every tip, so you can compare our record directly with your own.</p>
-<h2>Rule 5: Never Chase Losses</h2>
+<h2 id="rule-5-never-chase-losses">Rule 5: Never Chase Losses</h2>
 <p>Picture it: you back a team, they lead 2-0 with five minutes left, and they concede twice to draw. The natural reaction is to throw a bigger bet on the next match to win it back. That is chasing, and it is the quickest way to turn a small loss into a big one. Losing $50 and then staking $200 to recover it usually ends with $250 gone.</p>
 <p>Accept the loss, close the app and come back tomorrow with your normal stake.</p>
-<h2>Rule 6: Change Your Stake Only When Your Bankroll Changes</h2>
+<h2 id="rule-6-change-your-stake-only-when-your-bankroll-changes">Rule 6: Change Your Stake Only When Your Bankroll Changes</h2>
 <p>Adjust stakes because the bankroll has grown or shrunk, never because you feel confident or frustrated. If $1,000 grows to $1,500, a 2% stake rises from $20 to $30. If it falls to $700, the stake drops to $14. Review the figure once a week or once a month, not after every bet.</p>
-<h2>Rule 7: Set a Stop-Loss and a Stop-Win</h2>
+<h2 id="rule-7-set-a-stop-loss-and-a-stop-win">Rule 7: Set a Stop-Loss and a Stop-Win</h2>
 <p>Before each day or session, decide when you will stop. A stop-loss caps how much you can lose, and a stop-win locks in a good day before you give it back. With a $1,000 bankroll, you might stop for the day after losing $100 or after winning $150.</p>
-<h2>Rule 8: Keep a Record of Every Bet</h2>
+<h2 id="rule-8-keep-a-record-of-every-bet">Rule 8: Keep a Record of Every Bet</h2>
 <p>Write down the date, match, market, odds, stake and result of every bet, in a notebook or a simple spreadsheet. After a month, the record shows you exactly where you make money and where you lose it. You might find, for example, that your Double Chance picks are profitable while your accumulators keep failing.</p>
-<h2>Rule 9: Compare Odds Before You Bet</h2>
+<h2 id="rule-9-compare-odds-before-you-bet">Rule 9: Compare Odds Before You Bet</h2>
 <p>The same pick is often priced differently by different bookmakers. Taking 2.10 instead of 2.00 looks small, but over hundreds of bets it adds up to real money. Check two or three bookmakers before you place a bet.</p>
-<h2>Rule 10: Step Away When Emotion Takes Over</h2>
+<h2 id="rule-10-step-away-when-emotion-takes-over">Rule 10: Step Away When Emotion Takes Over</h2>
 <p>If you feel angry after a loss, overconfident after a winning run, or you are betting simply because you are bored, stop. Emotion makes you stake too much and pick matches you know nothing about. A break costs nothing.</p>
-<h2>Common Mistakes That Empty Betting Accounts</h2>
+<h2 id="common-mistakes-that-empty-betting-accounts">Common Mistakes That Empty Betting Accounts</h2>
 <ul>
 <li>Chasing losses with bigger stakes.</li>
 <li>Raising stakes too fast during a winning streak.</li>
@@ -138,15 +182,32 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
 <li>Staking random amounts instead of fixed units.</li>
 <li>Not keeping any record of bets and results.</li>
 </ul>
-<h2>A Worked Example</h2>
+<h2 id="a-worked-example">A Worked Example</h2>
 <p>Asha sets a monthly bankroll of $1,000 and stakes 2%, so $20 per bet. Her daily stop-loss is $100 and her stop-win is $150. In her first week she has a bad run and loses six bets in a row. That costs her $120, and she still has $880, so the bad run is a setback, not a disaster. She keeps her stake at about 2% (now $17.60), sticks to her limits and is still betting calmly at the end of the month.</p>
-<h2>The Bottom Line</h2>
+<h2 id="the-bottom-line">The Bottom Line</h2>
 <p>Good bankroll management will not turn a bad pick into a winner, but it keeps you in the game long enough for good picks to pay off. Set a budget you can afford to lose, stake small equal units, never chase, and keep records. Bet responsibly: 18+ only.</p>
   <div class="share">Share this article:
     <a class="wa" href="https://wa.me/?text=Bankroll%20Management%3A%20The%20Rule%20That%20Keeps%20You%20in%20the%20Game%20https%3A//wakubet.com/articles/bankroll-management-the-rule-that-keeps-you-in-the-game.html" target="_blank" rel="noopener">WhatsApp</a>
     <button type="button" id="copyLink">Copy link</button>
   </div>
 </article>
+<aside aria-label="Recommended">
+  <div class="box tk"><div class="pad"><h3>Today's Ticket</h3><div id="tkBody"></div></div></div>
+  <div class="box toc"><div class="pad"><h3>In This Article</h3><ul><li><a href="#rule-1-bet-only-with-money-you-can-afford-to-lose">Rule 1: Bet Only with Money You Can Afford to Lose</a></li><li><a href="#rule-2-fix-your-bankroll-before-the-week-or-month-starts">Rule 2: Fix Your Bankroll Before the Week or Month Starts</a></li><li><a href="#rule-3-stake-a-small-equal-share-on-every-bet">Rule 3: Stake a Small, Equal Share on Every Bet</a></li><li><a href="#rule-4-think-in-units-not-random-amounts">Rule 4: Think in Units, Not Random Amounts</a></li><li><a href="#rule-5-never-chase-losses">Rule 5: Never Chase Losses</a></li><li><a href="#rule-6-change-your-stake-only-when-your-bankroll-changes">Rule 6: Change Your Stake Only When Your Bankroll Changes</a></li><li><a href="#rule-7-set-a-stop-loss-and-a-stop-win">Rule 7: Set a Stop-Loss and a Stop-Win</a></li><li><a href="#rule-8-keep-a-record-of-every-bet">Rule 8: Keep a Record of Every Bet</a></li><li><a href="#rule-9-compare-odds-before-you-bet">Rule 9: Compare Odds Before You Bet</a></li><li><a href="#rule-10-step-away-when-emotion-takes-over">Rule 10: Step Away When Emotion Takes Over</a></li><li><a href="#common-mistakes-that-empty-betting-accounts">Common Mistakes That Empty Betting Accounts</a></li><li><a href="#a-worked-example">A Worked Example</a></li><li><a href="#the-bottom-line">The Bottom Line</a></li></ul></div></div>
+  <div class="box mini"><div class="pad"><h3>More Trusted Bookmakers</h3><a href="../index.html#review-1win"><img src="../images/1win.webp" alt="" loading="lazy"><span><b>1Win</b><small>Up to 500% across your first 4 deposits</small></span></a><a href="../index.html#review-melbet"><img src="../images/melbet.webp" alt="" loading="lazy"><span><b>Melbet</b><small>100%+ bonus on your first deposit</small></span></a><a href="../index.html#review-betway"><img src="../images/betway.webp" alt="" loading="lazy"><span><b>Betway</b><small>Welcome pack with free bet, spins and flights</small></span></a></div></div>
+  <div class="stick"><div class="box promo" style="--b1:#0A2F6B;--b2:#1A6CC7">
+    <div class="bh"><span class="tag">Recommended</span><img src="../images/1xbet.webp" alt="1xBet logo"></div>
+    <div class="pad">
+      <div class="nm"><h3>1xBet</h3><span class="rate" aria-label="Rated 4.9 out of 5"><span class="st" aria-hidden="true"><i style="width:98%">★★★★★</i>★★★★★</span><b>4.9</b></span></div>
+      <p class="offer"><small>Welcome offer</small>Up to 200% bonus on your first deposit</p>
+      <p class="why">Mobile money, cards and e-wallets for deposits, plus booking codes that load our daily tickets in one tap.</p>
+      <div class="code"><span>BPBET<small>Promo code</small></span><button type="button" data-copy="BPBET">Copy</button></div>
+      <a class="join" href="https://reffpa.com/L?tag=d_52358m_1573c_&amp;site=52358&amp;ad=1573" target="_blank" rel="nofollow sponsored noopener">Join 1xBet</a>
+      <small class="fine">18+ · T&amp;Cs apply · <a href="../index.html#review-1xbet">Read review</a></small>
+    </div>
+  </div></div>
+</aside>
+</div>
 <div class="cta"><div><b>Free football tips every day</b><a href="../index.html#tips">See today's tips</a></div></div>
 <section class="more"><div class="wrap">
   <h2>More Articles</h2>
@@ -162,7 +223,23 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>(function(){var v=Math.floor(Date.now()/60000);document.write('<script src="../data.js?v='+v+'"><\/script>');})();</script>
 <script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const tk=document.getElementById("tkBody");
+  if(tk && typeof TICKET!=="undefined" && TICKET.picks){
+    const tot=TICKET.picks.reduce((a,p)=>a*p.odds,1);
+    const d=new Date(TICKET.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+    let rec="";
+    if(typeof RESULTS!=="undefined"){const m=TICKET.date.slice(0,7), R=RESULTS.filter(r=>r.date.slice(0,7)===m), w=R.filter(r=>r.result==="won").length, l=R.filter(r=>r.result==="lost").length;
+      if(w+l) rec=`<p class="rec">${new Date(m+"-15T12:00:00").toLocaleDateString("en-GB",{month:"long"})} record: <b>${Math.round(w/(w+l)*100)}% hit rate</b> (${w}–${l}). <a href="../index.html#performance">See all results</a></p>`;}
+    tk.innerHTML=`<p class="d">${d} · 1xBet booking code</p><ul>${TICKET.picks.map(p=>`<li><b>${esc(p.home)} - ${esc(p.away)}</b><em>${esc(p.time)} · ${esc(p.tip)}</em><span>${Number(p.odds).toFixed(2)}</span></li>`).join("")}</ul>
+      <div class="tot"><span>Total odds</span><b>${tot.toFixed(2)}</b></div>
+      <div class="code"><span>${esc(TICKET.bookingCode)}<small>Booking code</small></span><button type="button" data-copy="${esc(TICKET.bookingCode)}">Copy</button></div>
+      <a class="join" style="background:var(--card);color:#13201A" href="../index.html#tips">See all of today's tips</a>${rec}`;
+  } else if(tk) tk.closest(".box").remove();
+})();
 (function(){
   const btn=document.getElementById("burger"), nav=document.getElementById("mainNav");
   const set=o=>{nav.classList.toggle("open",o);btn.setAttribute("aria-expanded",o);btn.setAttribute("aria-label",o?"Close menu":"Open menu");};
@@ -170,6 +247,9 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
   document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);});
   document.addEventListener("click",e=>{if(!e.target.closest("header"))set(false);});
   const t=document.getElementById("toast");
+  const toast=m=>{t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);};
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;
+    try{await navigator.clipboard.writeText(b.dataset.copy);toast("Copied: "+b.dataset.copy);}catch(err){toast(b.dataset.copy);}});
   document.getElementById("copyLink").onclick=async()=>{
     try{await navigator.clipboard.writeText("https://wakubet.com/articles/bankroll-management-the-rule-that-keeps-you-in-the-game.html");t.textContent="Link copied";}catch(e){t.textContent="https://wakubet.com/articles/bankroll-management-the-rule-that-keeps-you-in-the-game.html";}
     t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);

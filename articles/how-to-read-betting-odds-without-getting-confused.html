@@ -43,13 +43,56 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--soft)}
   nav.open{display:flex}nav a{padding:14px 4px;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font-size:18px}nav a:last-child{border-bottom:0}}
 .ahero{background:var(--pitch);color:#fff;position:relative;overflow:hidden}
 .ahero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 90px,rgba(255,255,255,.035) 90px 180px);pointer-events:none}
-.ahero .wrap{position:relative;max-width:820px;padding-top:28px;padding-bottom:30px}
+.ahero .wrap{position:relative;padding-top:28px;padding-bottom:30px}.ahero .in{max-width:760px}
 .crumbs{font-size:14px;color:rgba(255,255,255,.75);margin-bottom:14px}.crumbs a{color:#fff}
 .cat{display:inline-block;background:var(--card);color:#13201A;font-weight:700;font-size:13px;padding:3px 10px;border-radius:4px;margin-bottom:12px}
 .ahero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.3px;text-wrap:balance}
 .lede{font-size:19px;color:rgba(255,255,255,.88);margin:12px 0 0;max-width:40em}
 .meta{font-size:14px;color:rgba(255,255,255,.72);margin-top:14px}
-.article{max-width:820px;padding-top:26px;padding-bottom:20px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:start;padding-top:26px;padding-bottom:20px}
+.article{min-width:0;max-width:760px}
+aside{display:flex;flex-direction:column;gap:20px;min-width:0;align-self:stretch}
+@media (min-width:961px){aside .stick{position:sticky;top:84px}}
+@media (max-width:960px){aside .stick{order:-1}}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.box h3{font-size:22px;font-weight:800;margin:0 0 10px}
+.box .pad{padding:16px 18px 18px}
+.promo .bh{display:grid;place-items:center;height:110px;position:relative;overflow:hidden;background:radial-gradient(80% 120% at 85% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,var(--b1),var(--b2))}
+.promo .bh::after{content:"";position:absolute;right:-40px;bottom:-70px;width:170px;height:170px;border:2px solid rgba(255,255,255,.13);border-radius:50%}
+.promo .bh img{position:relative;z-index:1;width:140px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.promo .tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--card);color:#13201A;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.promo .nm{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.promo .nm h3{margin:0}
+.st{position:relative;display:inline-block;color:var(--line);letter-spacing:1px;font-size:15px;line-height:1}
+.st i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--card);font-style:normal;white-space:nowrap}
+.rate{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.offer{margin:12px 0 8px;padding:10px 12px;border-radius:10px;background:rgba(242,194,48,.17);font-size:16px;line-height:1.35;font-weight:600}
+.offer small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.why{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.code{display:flex;border:2px dashed var(--pitch);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.code span{flex:1;padding:8px 12px;font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;letter-spacing:.5px;line-height:1.1}
+.code span small{display:block;font-family:"Barlow",sans-serif;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.code button{border:0;background:var(--pitch);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:0 16px;cursor:pointer;min-height:44px}
+.join{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--pitch);color:#fff;font-weight:700;text-decoration:none}
+.join:hover{background:var(--pitch-2)}
+.fine{display:block;text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
+.toc ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.4}.toc li{margin:0;padding:6px 0 6px 14px;border-left:2px solid var(--line)}.toc li:hover{border-left-color:var(--pitch)}
+.toc a{text-decoration:none;color:var(--ink)}.toc a:hover{color:var(--pitch);text-decoration:underline}
+.tk{background:#13201A;color:#fff;border:0}
+.tk h3{color:#fff}.tk .d{font-size:13px;color:#C9D3CE;margin:-6px 0 10px}
+.tk ul{list-style:none;margin:0 0 12px;padding:0;font-size:14px}
+.tk li{padding:8px 0;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.tk li b{font-weight:600}.tk li em{font-style:normal;color:#C9D3CE;font-size:13px;grid-column:1}.tk li span{grid-row:1/3;grid-column:2;align-self:center;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;color:var(--card)}
+.tk .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin-bottom:12px}
+.tk .tot b{font-family:"Barlow Condensed",sans-serif;font-size:28px;color:var(--card)}
+.tk .code{border-color:var(--card)}.tk .code span{color:#fff}.tk .code span small{color:#C9D3CE}.tk .code button{background:var(--card);color:#13201A}
+.tk .rec{font-size:13px;color:#C9D3CE;margin:10px 0 0}.tk .rec a{color:#fff;font-weight:700}
+.mini a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
+.mini a:first-of-type{border-top:0;padding-top:0}
+.mini img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.mini b{display:block;font-size:16px}.mini small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:28px}.article{max-width:none}.toc{display:none}}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
 .article .himg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 24px;box-shadow:0 10px 30px rgba(19,32,26,.12)}
 .article h2{font-size:28px;font-weight:800;margin:30px 0 8px}
 .article p{margin:0 0 16px;max-width:68ch}
@@ -57,7 +100,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--soft)}
 .share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 6px;padding-top:18px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .share a,.share button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
 .share a.wa{background:#1FA855;border-color:#1FA855;color:#fff}
-.cta{max-width:820px;margin:18px auto 0;padding:0 20px}
+.cta{max-width:1140px;margin:18px auto 0;padding:0 20px}
 .cta div{background:var(--card);border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .cta b{font-family:"Barlow Condensed",sans-serif;font-size:26px;line-height:1.1}
 .cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--pitch);color:#fff;font-weight:700;text-decoration:none}
@@ -97,22 +140,23 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
   </div>
 </header>
 <main>
-<section class="ahero"><div class="wrap">
+<section class="ahero"><div class="wrap"><div class="in">
   <div class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#articles">Articles</a></div>
   <span class="cat">Beginner guide</span>
   <h1>How to Read Betting Odds Without Getting Confused</h1>
   <p class="lede">Decimal, fractional or American, every odds format tells you the same two things: how much you can win and how likely the bookmaker thinks it is. Here is how to read all three in seconds.</p>
   <div class="meta">1 October 2026 · 7 min read · By Wakubet</div>
-</div></section>
-<article class="wrap article">
+</div></div></section>
+<div class="wrap layout">
+<article class="article">
   <img class="himg" src="../images/articles/odds.webp" alt="How to Read Betting Odds Without Getting Confused">
 <p>Odds are the first thing you see on any betslip, and they answer two questions at once: how much money comes back if you win, and how likely the bookmaker thinks the result is. Once you can read them quickly, you can spot favourites and underdogs at a glance, compare prices between bookmakers and decide whether a bet is really worth taking.</p>
 <p>Bookmakers show odds in three formats: decimal, fractional and American. They look different, but each one describes exactly the same price. Most bookmakers in Tanzania and East Africa, including 1xBet, Betway and 1Win, use decimal odds by default, so we start there.</p>
-<h2>Decimal Odds: The Easiest Format</h2>
+<h2 id="decimal-odds-the-easiest-format">Decimal Odds: The Easiest Format</h2>
 <p>Decimal odds show the total amount you get back for every $1 you stake, and that total already includes your stake. Odds of 2.00 on a $10 bet return $20: your $10 back plus $10 profit.</p>
 <p>The sum never changes: stake × odds = total return. Take away your stake to see the profit. A $50 bet at 1.40 returns $70, a profit of $20. The same $50 at 3.50 returns $175, a profit of $125.</p>
 <p>The lower the number, the bigger the favourite. Odds close to 1.00, such as 1.15 or 1.25, belong to teams the bookmaker expects to win comfortably. Odds of 3.00 and above usually belong to underdogs: they pay more because they win less often.</p>
-<h2>Turn Any Odds into a Probability</h2>
+<h2 id="turn-any-odds-into-a-probability">Turn Any Odds into a Probability</h2>
 <p>This is the most useful habit you can build. Divide 1 by the decimal odds and multiply by 100 to get the implied probability, the chance the bookmaker is giving that result.</p>
 <ul>
 <li>Odds of 1.25 mean 80%.</li>
@@ -121,13 +165,13 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
 <li>Odds of 4.00 mean 25%.</li>
 </ul>
 <p>Before every bet, ask yourself one question: do I think the real chance is higher than the bookmaker&#x27;s number? If a team is priced at 2.50 (40%) but you believe it wins closer to half the time, the bet has value. If you think its real chance is lower than 40%, skip it, however tempting the payout looks.</p>
-<h2>Fractional Odds</h2>
+<h2 id="fractional-odds">Fractional Odds</h2>
 <p>Fractional odds, such as 5/2 or 7/4, are traditional in the UK and Ireland, and you will still see them in British football coverage. The first number is the profit you win for staking the second number. At 5/2, every $2 you stake wins $5 profit, and your stake comes back too.</p>
 <p>To turn fractional odds into decimal, divide the first number by the second and add 1. So 5/2 becomes 2.5 + 1 = 3.50, 1/2 becomes 0.5 + 1 = 1.50, and evens (1/1) becomes 2.00.</p>
-<h2>American (Moneyline) Odds</h2>
+<h2 id="american-moneyline-odds">American (Moneyline) Odds</h2>
 <p>American odds always carry a plus or minus sign and are built around a stake of 100. A minus sign marks the favourite and shows how much you must stake to win 100 profit: at -150 you stake $150 to win $100. A plus sign marks the underdog and shows the profit a stake of 100 earns: at +200, a $100 bet wins $200 profit.</p>
 <p>To convert to decimal: for plus odds, divide by 100 and add 1, so +200 becomes 3.00. For minus odds, divide 100 by the number without its sign and add 1, so -150 becomes 1.67.</p>
-<h2>One Price, Three Formats</h2>
+<h2 id="one-price-three-formats">One Price, Three Formats</h2>
 <p>Here is the same set of prices written all three ways:</p>
 <ul>
 <li>1.50 = 1/2 = -200: a strong favourite, about 67%.</li>
@@ -135,12 +179,12 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
 <li>3.00 = 2/1 = +200: an underdog, about 33%.</li>
 <li>5.00 = 4/1 = +400: a big underdog, 20%.</li>
 </ul>
-<h2>Why the Percentages Add up to More Than 100%</h2>
+<h2 id="why-the-percentages-add-up-to-more-than-100">Why the Percentages Add up to More Than 100%</h2>
 <p>Add up the implied probabilities for every outcome in a match and you will usually get something between 104% and 108%. That extra amount is the bookmaker&#x27;s margin, the built-in edge that lets them profit over time. For example, home 2.10 (47.6%), draw 3.30 (30.3%) and away 3.60 (27.8%) add up to about 105.7%.</p>
 <p>The smaller the margin, the better the price for you. That is why it pays to check the same match on two or three bookmakers before you bet: a team at 2.10 on one site might be 2.20 on another, and over many bets those small differences add up.</p>
-<h2>How Odds Work on Accumulators</h2>
+<h2 id="how-odds-work-on-accumulators">How Odds Work on Accumulators</h2>
 <p>When you combine picks into an accumulator, also called a multi or parlay, the odds are multiplied together. Three picks at 1.50, 1.60 and 1.70 give total odds of about 4.08. The payout grows quickly, but so does the risk: every pick has to win, and a single loss ends the whole ticket. Our article on why big accumulators usually lose explains the maths.</p>
-<h2>Quick Checklist Before You Bet</h2>
+<h2 id="quick-checklist-before-you-bet">Quick Checklist Before You Bet</h2>
 <ul>
 <li>Work out the return: stake × odds.</li>
 <li>Convert the odds to a probability: 1 ÷ odds.</li>
@@ -154,6 +198,23 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
     <button type="button" id="copyLink">Copy link</button>
   </div>
 </article>
+<aside aria-label="Recommended">
+  <div class="box tk"><div class="pad"><h3>Today's Ticket</h3><div id="tkBody"></div></div></div>
+  <div class="box toc"><div class="pad"><h3>In This Article</h3><ul><li><a href="#decimal-odds-the-easiest-format">Decimal Odds: The Easiest Format</a></li><li><a href="#turn-any-odds-into-a-probability">Turn Any Odds into a Probability</a></li><li><a href="#fractional-odds">Fractional Odds</a></li><li><a href="#american-moneyline-odds">American (Moneyline) Odds</a></li><li><a href="#one-price-three-formats">One Price, Three Formats</a></li><li><a href="#why-the-percentages-add-up-to-more-than-100">Why the Percentages Add up to More Than 100%</a></li><li><a href="#how-odds-work-on-accumulators">How Odds Work on Accumulators</a></li><li><a href="#quick-checklist-before-you-bet">Quick Checklist Before You Bet</a></li></ul></div></div>
+  <div class="box mini"><div class="pad"><h3>More Trusted Bookmakers</h3><a href="../index.html#review-betway"><img src="../images/betway.webp" alt="" loading="lazy"><span><b>Betway</b><small>Welcome pack with free bet, spins and flights</small></span></a><a href="../index.html#review-betwinner"><img src="../images/betwinner.webp" alt="" loading="lazy"><span><b>Betwinner</b><small>100% bonus on your first deposit</small></span></a><a href="../index.html#review-paripesa"><img src="../images/paripesa.webp" alt="" loading="lazy"><span><b>Paripesa</b><small>100%+ bonus on your first deposit</small></span></a></div></div>
+  <div class="stick"><div class="box promo" style="--b1:#0A2F6B;--b2:#1A6CC7">
+    <div class="bh"><span class="tag">Recommended</span><img src="../images/1xbet.webp" alt="1xBet logo"></div>
+    <div class="pad">
+      <div class="nm"><h3>1xBet</h3><span class="rate" aria-label="Rated 4.9 out of 5"><span class="st" aria-hidden="true"><i style="width:98%">★★★★★</i>★★★★★</span><b>4.9</b></span></div>
+      <p class="offer"><small>Welcome offer</small>Up to 200% bonus on your first deposit</p>
+      <p class="why">Clear decimal odds on thousands of football markets every day, the easiest place to practise reading prices.</p>
+      <div class="code"><span>BPBET<small>Promo code</small></span><button type="button" data-copy="BPBET">Copy</button></div>
+      <a class="join" href="https://reffpa.com/L?tag=d_52358m_1573c_&amp;site=52358&amp;ad=1573" target="_blank" rel="nofollow sponsored noopener">Join 1xBet</a>
+      <small class="fine">18+ · T&amp;Cs apply · <a href="../index.html#review-1xbet">Read review</a></small>
+    </div>
+  </div></div>
+</aside>
+</div>
 <div class="cta"><div><b>Free football tips every day</b><a href="../index.html#tips">See today's tips</a></div></div>
 <section class="more"><div class="wrap">
   <h2>More Articles</h2>
@@ -169,7 +230,23 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>(function(){var v=Math.floor(Date.now()/60000);document.write('<script src="../data.js?v='+v+'"><\/script>');})();</script>
 <script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const tk=document.getElementById("tkBody");
+  if(tk && typeof TICKET!=="undefined" && TICKET.picks){
+    const tot=TICKET.picks.reduce((a,p)=>a*p.odds,1);
+    const d=new Date(TICKET.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+    let rec="";
+    if(typeof RESULTS!=="undefined"){const m=TICKET.date.slice(0,7), R=RESULTS.filter(r=>r.date.slice(0,7)===m), w=R.filter(r=>r.result==="won").length, l=R.filter(r=>r.result==="lost").length;
+      if(w+l) rec=`<p class="rec">${new Date(m+"-15T12:00:00").toLocaleDateString("en-GB",{month:"long"})} record: <b>${Math.round(w/(w+l)*100)}% hit rate</b> (${w}–${l}). <a href="../index.html#performance">See all results</a></p>`;}
+    tk.innerHTML=`<p class="d">${d} · 1xBet booking code</p><ul>${TICKET.picks.map(p=>`<li><b>${esc(p.home)} - ${esc(p.away)}</b><em>${esc(p.time)} · ${esc(p.tip)}</em><span>${Number(p.odds).toFixed(2)}</span></li>`).join("")}</ul>
+      <div class="tot"><span>Total odds</span><b>${tot.toFixed(2)}</b></div>
+      <div class="code"><span>${esc(TICKET.bookingCode)}<small>Booking code</small></span><button type="button" data-copy="${esc(TICKET.bookingCode)}">Copy</button></div>
+      <a class="join" style="background:var(--card);color:#13201A" href="../index.html#tips">See all of today's tips</a>${rec}`;
+  } else if(tk) tk.closest(".box").remove();
+})();
 (function(){
   const btn=document.getElementById("burger"), nav=document.getElementById("mainNav");
   const set=o=>{nav.classList.toggle("open",o);btn.setAttribute("aria-expanded",o);btn.setAttribute("aria-label",o?"Close menu":"Open menu");};
@@ -177,6 +254,9 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
   document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);});
   document.addEventListener("click",e=>{if(!e.target.closest("header"))set(false);});
   const t=document.getElementById("toast");
+  const toast=m=>{t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);};
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;
+    try{await navigator.clipboard.writeText(b.dataset.copy);toast("Copied: "+b.dataset.copy);}catch(err){toast(b.dataset.copy);}});
   document.getElementById("copyLink").onclick=async()=>{
     try{await navigator.clipboard.writeText("https://wakubet.com/articles/how-to-read-betting-odds-without-getting-confused.html");t.textContent="Link copied";}catch(e){t.textContent="https://wakubet.com/articles/how-to-read-betting-odds-without-getting-confused.html";}
     t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);
