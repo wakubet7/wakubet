@@ -597,6 +597,43 @@ section:not(.alt):is(#tips,#booking-results)>.wrap{background:var(--slip)}
 .form .empty{grid-column:1/-1}
 /* v26: ticket first on phones */
 @media (max-width:860px){.hero .wrap>.slipwrap{order:-1;margin-bottom:6px}.hero .wrap{padding-top:28px}}
+/* v28: compact bookmaker rows */
+.books{grid-template-columns:1fr!important;gap:12px}
+.bmk{display:grid;grid-template-columns:150px minmax(0,1fr) 220px 170px;gap:18px;align-items:center;padding:12px 16px 12px 12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(19,32,26,.06);transition:transform .2s,box-shadow .2s;position:relative}
+.bmk:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(19,32,26,.12)}
+.bmk.top{border:2px solid var(--card);background:linear-gradient(90deg,rgba(242,194,48,.10),transparent 45%),var(--bg)}
+.bmk .lg{display:block;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.bmk .lg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.bmk:hover .lg img{transform:scale(1.05)}
+.bmk .nm{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.bmk h3{font-size:24px;margin:0}
+.bmk .tp{background:var(--card);color:#13201A;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.bmk .rate{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.bmk .of{margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.35}
+.bmk .of span{color:var(--pitch);font-weight:700}
+.bmk .pcd .code{margin:0;display:flex;width:100%}
+.bmk .pcd .code span{min-width:0}
+.bmk .pcd .code button{flex:none}
+.bmk .pcd .code span{font-size:18px;padding:6px 10px}
+.bmk .pcd .code span small{font-size:11px}
+.bmk .pcd .code button{min-width:64px;padding:0 12px;font-size:14px}
+.bmk .pcd .code.none span{font-size:13px;padding:12px 10px;text-align:center}
+.bmk .go{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:center}
+.bmk .go .btn{justify-content:center;background:var(--pitch);color:#fff;padding:11px 14px;font-size:15px}
+.bmk .go .btn:hover{background:var(--pitch-2)}
+.bmk .go .rv{font-size:13px;font-weight:700;color:var(--muted);text-underline-offset:3px}
+.books.clip .bmk:nth-child(n+4){display:none}
+@media (min-width:761px){.books.clip .bmk:nth-child(n+4){display:grid}}
+@media (max-width:1000px){.bmk{grid-template-columns:130px minmax(0,1fr) 200px;}.bmk .go{grid-column:2/-1;flex-direction:row;align-items:center}.bmk .go .btn{flex:1}.bmk .go .rv{flex:none}}
+@media (max-width:760px){
+  .bmk{grid-template-columns:104px minmax(0,1fr);gap:10px 12px;padding:10px}
+  .bmk h3{font-size:20px}
+  .bmk .rate{font-size:12px}
+  .bmk .of{font-size:13px;margin-top:4px}
+  .bmk .pcd{grid-column:1/-1}
+  .bmk .go{grid-column:1/-1;flex-direction:row;align-items:center}
+  .bmk .go .btn{flex:1;padding:10px}
+}
 </style>
 <script>try{var wt=localStorage.getItem("wakubetTheme");if(wt==="dark"||wt==="light")document.documentElement.setAttribute("data-theme",wt)}catch(e){}</script>
 </head>
@@ -1088,16 +1125,15 @@ $("#bkrMoreBtn").onclick=()=>{ bkrOpen=!bkrOpen; drawBkr(); if(!bkrOpen) $("#boo
 
 // bookmaker cards
 const BRAND_BG = {"1xbet":["#FFFFFF","#CFE5FB"],"betway":["#5BE68A","#00A826"],"1win":["#0B1433","#1C3274"],"betwinner":["#0D1712","#1E2B25"],"melbet":["#FFFFFF","#D9D9D9"],"paripesa":["#FFFFFF","#D3DEFF"]};
-$("#books").innerHTML = BOOKMAKERS.map(b=>{ const bg=BRAND_BG[b.id]||["#0E5A3A","#147A4F"]; return `<article class="book ${b.top?"top":""}" style="--b1:${bg[0]};--b2:${bg[1]}">
-  <a class="bhead${["1xbet","melbet","paripesa"].includes(b.id)?" lt":""}" href="#review-${b.id}" aria-label="${esc(b.name)} review">${b.top?'<span class="ribbon">My top pick</span>':""}<img class="logo-img" src="${CARD_LOGOS[b.id]||LOGOS[b.id]}" alt="${esc(b.name)} logo" loading="lazy"></a>
-  <div class="body">
-    <div class="row1"><h3>${esc(b.name)}</h3><span class="rate" aria-label="Rated ${b.rating.toFixed(1)} out of 5"><span class="st" aria-hidden="true"><i style="width:${(b.rating/5*100).toFixed(0)}%">★★★★★</i>★★★★★</span><b>${b.rating.toFixed(1)}</b></span></div>
-    <p class="offer"><small>Welcome offer</small>${esc(b.offer)}</p>
-    <ul class="perks">${b.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
-    ${codeBox(b.promo)}
-    <a class="btn" href="${esc(b.link)}" target="_blank" rel="sponsored noopener">Join ${esc(b.name)}</a>
-    <div class="links"><a href="#review-${b.id}">Read ${esc(b.name)} review</a><small>18+ · T&Cs apply</small></div>
-  </div></article>`; }).join("");
+$("#books").innerHTML = BOOKMAKERS.map(b=>{ const bg=BRAND_BG[b.id]||["#0E5A3A","#147A4F"]; return `<article class="bmk${b.top?" top":""}" style="--b1:${bg[0]};--b2:${bg[1]}">
+  <a class="lg" href="#review-${b.id}" aria-label="${esc(b.name)} review"><img src="${LOGOS[b.id]}" alt="${esc(b.name)} logo" loading="lazy"></a>
+  <div class="mid">
+    <div class="nm"><h3>${esc(b.name)}</h3>${b.top?'<span class="tp">★ Top pick</span>':""}<span class="rate" aria-label="Rated ${b.rating.toFixed(1)} out of 5"><span class="st" aria-hidden="true"><i style="width:${(b.rating/5*100).toFixed(0)}%">★★★★★</i>★★★★★</span><b>${b.rating.toFixed(1)}</b></span></div>
+    <p class="of"><span>Welcome offer:</span> ${esc(b.offer)}</p>
+  </div>
+  <div class="pcd">${codeBox(b.promo)}</div>
+  <div class="go"><a class="btn" href="${esc(b.link)}" target="_blank" rel="sponsored noopener">Join ${esc(b.name)}</a><a class="rv" href="#review-${b.id}">Read review</a></div>
+</article>`; }).join("");
 (function(){ const b=$("#booksMore button"), list=$("#books"); b.textContent=`Show all ${BOOKMAKERS.length} bookmakers`;
   b.onclick=()=>{ const open=list.classList.toggle("clip")===false; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer":`Show all ${BOOKMAKERS.length} bookmakers`; if(!open) $("#bookmakers").scrollIntoView(); }; })();
 $("#footReviews").innerHTML = "Reviews: " + BOOKMAKERS.map(b=>`<a href="#review-${b.id}">${esc(b.name)}</a>`).join(" · ");
