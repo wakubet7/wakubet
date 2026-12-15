@@ -177,6 +177,9 @@ dialog::backdrop{background:rgba(10,20,15,.6)}
 .rg .age{width:72px;height:72px;font-size:26px;border-width:3px;border-color:#13201A}
 .rg h2{font-size:32px;font-weight:800}
 .rg p{margin:6px 0 0;max-width:60em}
+.rg{background:none;padding:28px 16px 36px}
+.rg .wrap{max-width:1100px;background:var(--card);border-radius:22px;padding:32px 36px;border:1px solid rgba(0,0,0,.06);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+@media (max-width:600px){.rg{padding:20px 12px 28px}.rg .wrap{padding:22px 18px;gap:16px;align-items:start;border-radius:18px}.rg h2{font-size:24px}.rg .age{width:58px;height:58px;font-size:21px}}
 footer{background:#13201A;color:#C9D3CE;padding:40px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between}
 footer a{color:#fff}
@@ -502,6 +505,12 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
   #resRows td:nth-child(4){grid-column:3;grid-row:2;font-size:18px}
   #resRows td:nth-child(5){grid-column:4;grid-row:2;justify-self:end;font-size:18px}
 }
+/* v20: framed content sections */
+:is(#tips,#results,#booking-results,#performance)>.wrap{max-width:1100px;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--pitch-2);border-radius:22px;padding:26px 28px 22px;box-shadow:0 14px 36px rgba(14,90,58,.10)}
+:is(#tips,#results,#booking-results,#performance)>.wrap>.head{padding-bottom:14px;border-bottom:1px dashed var(--line)}
+section:not(.alt):is(#tips,#booking-results)>.wrap{background:var(--slip)}
+@media (max-width:1140px){:is(#tips,#results,#booking-results,#performance)>.wrap{margin:0 16px}}
+@media (max-width:600px){:is(#tips,#results,#booking-results,#performance)>.wrap{margin:0 10px;padding:18px 14px 16px;border-radius:18px}}
 /* v19: transparent card logos */
 .book .bhead .logo-img{width:auto;height:auto;max-width:64%;max-height:56px;aspect-ratio:auto;border-radius:0;object-fit:contain;background:none;box-shadow:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
 .book .bhead.lt::after{border-color:rgba(0,0,0,.06)}
@@ -509,6 +518,83 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
 .book .bhead::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%221.6%22%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22344%22%20height%3D%22104%22%20rx%3D%222%22/%3E%3Cline%20x1%3D%22180%22%20y1%3D%228%22%20x2%3D%22180%22%20y2%3D%22112%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2260%22%20r%3D%2224%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2260%22%20r%3D%222%22%20fill%3D%22%23fff%22%20fill-opacity%3D%220.16%22/%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%2244%22%20height%3D%2260%22/%3E%3Crect%20x%3D%228%22%20y%3D%2246%22%20width%3D%2216%22%20height%3D%2228%22/%3E%3Cpath%20d%3D%22M52%2046a18%2018%200%200%201%200%2028%22/%3E%3Crect%20x%3D%22308%22%20y%3D%2230%22%20width%3D%2244%22%20height%3D%2260%22/%3E%3Crect%20x%3D%22336%22%20y%3D%2246%22%20width%3D%2216%22%20height%3D%2228%22/%3E%3Cpath%20d%3D%22M308%2046a18%2018%200%200%200%200%2028%22/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
 .book .bhead.lt::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230a1e3c%22%20stroke-opacity%3D%220.1%22%20stroke-width%3D%221.6%22%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22344%22%20height%3D%22104%22%20rx%3D%222%22/%3E%3Cline%20x1%3D%22180%22%20y1%3D%228%22%20x2%3D%22180%22%20y2%3D%22112%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2260%22%20r%3D%2224%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2260%22%20r%3D%222%22%20fill%3D%22%230a1e3c%22%20fill-opacity%3D%220.1%22/%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%2244%22%20height%3D%2260%22/%3E%3Crect%20x%3D%228%22%20y%3D%2246%22%20width%3D%2216%22%20height%3D%2228%22/%3E%3Cpath%20d%3D%22M52%2046a18%2018%200%200%201%200%2028%22/%3E%3Crect%20x%3D%22308%22%20y%3D%2230%22%20width%3D%2244%22%20height%3D%2260%22/%3E%3Crect%20x%3D%22336%22%20y%3D%2246%22%20width%3D%2216%22%20height%3D%2228%22/%3E%3Cpath%20d%3D%22M308%2046a18%2018%200%200%200%200%2028%22/%3E%3C/g%3E%3C/svg%3E")}
 .book .bhead::after{display:none}
+/* v21: article cards */
+.arts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch}
+.art{border-top:0;padding-top:0;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,90,58,.08);transition:transform .2s,box-shadow .2s}
+.art:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(14,90,58,.16)}
+.art:first-child{grid-column:1/-1}
+.art .cv{position:relative;display:block;overflow:hidden}
+.art .cover,.art:first-child .cover{aspect-ratio:16/10;border-radius:0;margin:0}
+.art .cover img,.art .cover svg{transition:transform .5s}
+.art:hover .cover img,.art:hover .cover svg{transform:scale(1.05)}
+.art .pill{position:absolute;left:0;top:0;background:var(--card);color:#13201A;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px 7px 16px;border-radius:0 0 12px 0;box-shadow:2px 2px 10px rgba(0,0,0,.18)}
+.art .ab{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.art h3,.art:first-child h3{font-size:21px;margin:0 0 6px}
+.art .am{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.art p{font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.art .read{margin-top:auto;text-decoration:none;background:var(--pitch);color:#fff;padding:9px 16px;border-radius:10px;font-size:15px}
+.art .read:hover{background:var(--pitch-2)}
+.art .new{align-self:start;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pitch);margin-bottom:8px}
+.art.feat{display:grid;grid-template-columns:1.25fr 1fr}
+.art.feat .cover{aspect-ratio:auto;height:100%;min-height:340px}
+.art.feat .ab{padding:34px 36px;justify-content:center}
+.art.feat h3{font-size:40px;margin-bottom:10px}
+.art.feat p{font-size:17px;-webkit-line-clamp:6}
+.art.feat .read{margin-top:8px;padding:11px 20px;font-size:16px}
+@media (max-width:1000px){.arts{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.art.feat{grid-template-columns:1fr}.art.feat .cover{aspect-ratio:16/10;height:auto;min-height:0}.art.feat .ab{padding:20px}.art.feat h3{font-size:30px}}
+@media (max-width:600px){.arts{grid-template-columns:1fr;gap:16px}}
+@media (max-width:600px){.art:not(.feat){display:grid;grid-template-columns:118px 1fr;border-radius:16px}.art:not(.feat) .cover{aspect-ratio:auto;height:100%;min-height:128px}.art:not(.feat) .pill{display:none}.art:not(.feat) .ab{padding:12px 14px}.art:not(.feat) h3{font-size:18px}.art:not(.feat) p{display:none}.art:not(.feat) .am{margin-bottom:8px}.art:not(.feat) .read{background:none;color:var(--pitch);padding:0;font-size:14px}}
+.allwrap{text-align:center;margin-top:28px}
+.allart{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:13px 26px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.15);transition:transform .2s}
+.allart:hover{transform:translateY(-2px);background:var(--pitch)}
+/* v22: compact ticket with punch holes and barcode */
+.hero .wrap>.slipwrap{justify-self:end;width:100%;max-width:400px;transform:rotate(1.5deg);filter:drop-shadow(0 16px 26px rgba(0,0,0,.28))}
+.slip{transform:none;box-shadow:none;padding:18px 18px 14px;--py:62%;
+  -webkit-mask:radial-gradient(circle 13px at 0 var(--py),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--py),#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 13px at 0 var(--py),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--py),#0000 97%,#000) right/51% 100% no-repeat}
+.slip::after{content:"";position:absolute;left:16px;right:16px;top:var(--py);border-top:2px dashed var(--line)}
+.slip h2{font-size:22px}
+.slip ul{margin-top:10px}
+.slip li{padding:8px 0}
+.slip li b{font-size:15px}
+.slip li em{font-size:13px}
+.slip li .odd{font-size:21px}
+.slip .total{padding-top:9px}
+.slip .total .num{font-size:27px}
+.slip .booking{margin-top:22px;padding:10px}
+.slip .booking .lbl{font-size:12px}
+.slip .code span{font-size:19px;padding:7px 10px}
+.slip .join{padding:11px 16px;font-size:15px}
+.barcode{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);text-align:center}
+.barcode svg{display:block;width:100%;height:40px;fill:var(--ink)}
+.barcode span{display:block;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+@media (max-width:860px){.hero .wrap>.slipwrap{justify-self:center;max-width:420px;transform:rotate(1deg)}}
+/* v23: compact booking code cards */
+.bk-grid{gap:16px}
+.bk-card{padding:14px 15px;border-radius:12px}
+.bk-card h3{font-size:22px}
+.bk-card .bk-label{font-size:12px}
+.bk-card .row1 img{width:84px;border-radius:6px}
+.bk-meta{margin:11px 0 10px}
+.bk-meta div{padding:6px 9px}
+.bk-meta dd{font-size:18px}
+.bk-meta dt{font-size:11px}
+.bk-card .code span{font-size:18px;padding:6px 10px}
+.bk-card .code span small{font-size:11px}
+.bk-card .code button{min-width:68px;padding:0 12px;font-size:15px}
+.bk-card .btn{padding:10px 14px;font-size:14px;margin-top:10px}
+.bk-promo{font-size:12px;margin-top:7px}
+.bk-card .code{margin-bottom:0}
+/* v24: profit chart fills its panel */
+.perf .panel.chart{display:flex;flex-direction:column}
+#chart{flex:1;position:relative;min-height:240px}
+#chart svg{position:absolute;inset:0;width:100%;height:100%}
+#chart .empty{position:static}
+/* v25: last 10 tips on one line */
+.form{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.form span{width:auto;height:auto;aspect-ratio:1;max-width:34px;font-size:13px}
+.form .empty{grid-column:1/-1}
 </style>
 <script>try{var wt=localStorage.getItem("wakubetTheme");if(wt==="dark"||wt==="light")document.documentElement.setAttribute("data-theme",wt)}catch(e){}</script>
 </head>
@@ -542,7 +628,7 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
         <div class="record" id="heroRecord"></div>
         <div class="cta"><a class="btn btn-y" href="#tips">See today's tips</a><a class="btn btn-o" href="#performance">Check the record</a></div>
       </div>
-      <div class="slip" id="slip" aria-label="Today's ticket"></div>
+      <div class="slipwrap"><div class="slip" id="slip" aria-label="Today's ticket"></div></div>
     </div>
   </div>
 
@@ -620,6 +706,7 @@ td.match .tb,.slip .tb{color:#fff;font-size:10px;display:inline-grid}
     <div class="wrap">
       <div class="head"><div><h2>Articles</h2><p>Guides on reading odds, managing your money and betting smarter.</p></div></div>
       <div class="arts" id="arts"></div>
+      <div class="allwrap"><a class="allart" href="articles/index.html">Read all articles <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 </main>
@@ -815,6 +902,13 @@ const avgOdds = RESULTS.reduce((a,r)=>a+r.odds,0)/(RESULTS.length||1);
     + (last?`<span class="badge">${fmtDate(last,{weekday:"short",day:"numeric",month:"short"})}: <b>${dw} won</b> · ${dl} lost</span>`:"");
 })();
 
+// decorative barcode drawn from the booking code
+function barcode(s){ let h=2166136261, x=0, bars=""; const r=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)%4+1;};
+  for(const c of String(s)){h=Math.imul(h^c.charCodeAt(0),16777619);}
+  bars+=`<rect x="0" width="2" height="40"/><rect x="4" width="1" height="40"/>`; x=8;
+  while(x<292){const w=r(), g=r(); if(x+w>292)break; bars+=`<rect x="${x}" width="${w}" height="40"/>`; x+=w+g;}
+  bars+=`<rect x="294" width="1" height="40"/><rect x="297" width="2" height="40"/>`;
+  return `<svg viewBox="0 0 300 40" preserveAspectRatio="none">${bars}</svg>`; }
 // betslip
 (function(){
   const feat = (TICKET.picks&&TICKET.picks.length) ? TICKET.picks.map(p=>Object.assign({date:TICKET.date},p)) : TIPS.filter(t=>t.featured), bk = BM[TICKET.bookmaker];
@@ -828,7 +922,10 @@ const avgOdds = RESULTS.reduce((a,r)=>a+r.odds,0)/(RESULTS.length||1);
     <div class="total"><span>Total odds</span><span class="num">${total.toFixed(2)}</span></div>
     ${TICKET.bookingCode?`<div class="booking"><span class="lbl">Booking code: paste it into the ${esc(bk?bk.name:"")} betslip to load this ticket</span>${codeBox(TICKET.bookingCode,"Booking code")}</div>`:""}
     ${bk?`<a class="btn join" href="${esc(bk.link)}" target="_blank" rel="sponsored noopener">Join ${esc(bk.name)} to bet this ticket</a>
-    ${bk.promo?`<p class="promo-line">Use promo code <b data-copy="${esc(bk.promo)}" role="button" tabindex="0">${esc(bk.promo)}</b> for your welcome bonus</p>`:""}`:""}`;
+    ${bk.promo?`<p class="promo-line">Use promo code <b data-copy="${esc(bk.promo)}" role="button" tabindex="0">${esc(bk.promo)}</b> for your welcome bonus</p>`:""}`:""}
+    <div class="barcode" aria-hidden="true">${barcode(TICKET.bookingCode||TICKET.date||"WAKUBET")}<span>${esc(TICKET.bookingCode||"WAKUBET")} · ${esc(TICKET.date||"")}</span></div>`;
+  const slip=$("#slip"), place=()=>{const t=slip.querySelector(".total"); if(t) slip.style.setProperty("--py",(t.offsetTop+t.offsetHeight+9)+"px");};
+  place(); addEventListener("resize",place); if(document.fonts) document.fonts.ready.then(place);
 })();
 
 // countdown to the first kick-off of today's ticket (times are East Africa Time)
@@ -937,7 +1034,8 @@ $("#leagues").innerHTML = leaguesOf().filter(l=>PR.some(r=>groupOf(r.league)===l
   return `<div class="league-row"><b>${esc(l)}</b><span>${w}/${s}</span><span class="${p>=0?"pos":"neg"}">${sign(p)}u</span></div>`;
 }).join("");
 const pts=[0]; [...PR].reverse().forEach(r=>pts.push(pts[pts.length-1]+profitOf(r)));
-const W=640,H=260,pl=40,pr=12,pt=14,pb=28;
+function drawChart(){
+const ch=$("#chart"), W=Math.max(300,Math.round(ch.clientWidth||640)), H=Math.max(220,Math.round(ch.clientHeight||260)),pl=40,pr=12,pt=14,pb=28;
 const min=Math.min(0,...pts), max=Math.max(1,...pts);
 const x=i=>pl+i*(W-pl-pr)/(pts.length-1||1), y=v=>pt+(max-v)*(H-pt-pb)/(max-min||1);
 const line=pts.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
@@ -949,6 +1047,8 @@ $("#chart").innerHTML = PR.length ? `<svg viewBox="0 0 ${W} ${H}" role="img" ari
   <path d="${area}" fill="var(--pitch)" opacity=".1"/><path d="${line}" fill="none" stroke="var(--pitch)" stroke-width="3" stroke-linejoin="round"/>
   <circle cx="${x(pts.length-1)}" cy="${y(pts[pts.length-1])}" r="5" fill="var(--card)" stroke="var(--pitch)" stroke-width="2"/>
   <text x="${pl}" y="${H-6}">${fmtDate(first)}</text><text x="${W-pr}" y="${H-6}" text-anchor="end">${fmtDate(last)}</text></svg>` : `<p class="empty">The chart starts after the first results of the month.</p>`;
+}
+drawChart(); let _rz; addEventListener("resize",()=>{clearTimeout(_rz);_rz=setTimeout(drawChart,120);});
 })();
 
 // booking code cards
@@ -1013,9 +1113,9 @@ function cover(cat){
   return `<span class="cover" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${pal[0]}"/>${[0,1,2,3].map(i=>`<rect x="${i*80+40}" width="40" height="180" fill="${pal[1]}"/>`).join("")}<circle cx="300" cy="20" r="70" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>${motif}</svg></span>`;
 }
 const artUrl = a => "articles/" + a.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") + ".html";
-$("#arts").innerHTML = ARTICLES.map((a,i)=>`<article class="art">
-  <a href="${artUrl(a)}" tabindex="-1" aria-hidden="true">${a.img?`<span class="cover"><img src="${esc(a.img)}" alt="" loading="lazy"></span>`:cover(a.cat)}</a><span class="cat">${esc(a.cat)}</span><h3><a href="${artUrl(a)}">${esc(a.title)}</a></h3><p>${esc(a.excerpt)}</p>
-  <a class="read" href="${artUrl(a)}">Read article (${a.mins} min)</a></article>`).join("");
+$("#arts").innerHTML = ARTICLES.map((a,i)=>`<article class="art${i===0?" feat":""}">
+  <a class="cv" href="${artUrl(a)}" tabindex="-1" aria-hidden="true">${a.img?`<span class="cover"><img src="${esc(a.img)}" alt="" loading="lazy"></span>`:cover(a.cat)}<span class="pill">${esc(a.cat)}</span></a><div class="ab">${i===0?`<span class="new">Latest article</span>`:""}<h3><a href="${artUrl(a)}">${esc(a.title)}</a></h3><div class="am">${fmtDate(a.date,{day:"numeric",month:"short",year:"numeric"})} · ${a.mins} min read</div><p>${esc(a.excerpt)}</p>
+  <a class="read" href="${artUrl(a)}">Read article <span aria-hidden="true">→</span></a></div></article>`).join("");
 const dlg=$("#reader");
 function artBody(b){ let h="", ul=false;
   for(const p of b){ if(p.startsWith("- ")){ if(!ul){h+="<ul>";ul=true;} h+=`<li>${esc(p.slice(2))}</li>`; continue; }
