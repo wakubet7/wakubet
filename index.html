@@ -634,6 +634,8 @@ section:not(.alt):is(#tips,#booking-results)>.wrap{background:var(--slip)}
   .bmk .go{grid-column:1/-1;flex-direction:row;align-items:center}
   .bmk .go .btn{flex:1;padding:10px}
 }
+.fab.fab2{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+@media (max-width:600px){.fab .l{display:none}.fab{padding:9px 14px;font-size:14px}.fab.fab2{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}}
 </style>
 <script>try{var wt=localStorage.getItem("wakubetTheme");if(wt==="dark"||wt==="light")document.documentElement.setAttribute("data-theme",wt)}catch(e){}</script>
 </head>
@@ -765,7 +767,7 @@ section:not(.alt):is(#tips,#booking-results)>.wrap{background:var(--slip)}
     <div><img class="foot-logo" src="images/wakubet-logo-light.webp" alt="Wakubet"><br>Football Tips and Bookmaker Reviews</div>
     <div id="footReviews"></div>
     <div><a href="contact.html">Contact Us</a></div>
-    <div id="social">Follow: <a href="https://whatsapp.com/channel/0029VbEVlccF6smpOFGQPQ1X" target="_blank" rel="noopener">WhatsApp</a> · <a href="#">Telegram</a> · <a href="#">Instagram</a></div>
+    <div id="social">Follow: <a href="https://whatsapp.com/channel/0029VbEVlccF6smpOFGQPQ1X" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/wakubettips" target="_blank" rel="noopener">Telegram</a> · <a href="#">Instagram</a></div>
     <p class="disc">Affiliate disclosure: this site earns a commission when you register with a bookmaker through its links. Bonus offers change and differ by country, so always check the terms on the bookmaker's site. Only bet with operators that are licensed and available where you live. 18+ only.</p>
   </div>
 </footer>
@@ -1286,11 +1288,12 @@ titleCaseAll();
 })();
 
 // floating join button: put your channel links here to show it
-const CHANNELS = { whatsapp:"https://whatsapp.com/channel/0029VbEVlccF6smpOFGQPQ1X", telegram:"" };
+const CHANNELS = { whatsapp:"https://whatsapp.com/channel/0029VbEVlccF6smpOFGQPQ1X", telegram:"https://t.me/wakubettips" };
 (function(){
   const f=$("#fab"), wa=CHANNELS.whatsapp, tg=CHANNELS.telegram; if(!f||(!wa&&!tg)) return;
   f.href=wa||tg; if(!wa) f.classList.add("tg");
-  f.textContent=wa?"Join our WhatsApp channel":"Join our Telegram channel"; f.hidden=false;
+  f.innerHTML=`<span><span class="l">Join our </span>${wa?"WhatsApp":"Telegram"}<span class="l"> channel</span></span>`; f.hidden=false;
+  if(wa&&tg){ const t=f.cloneNode(); t.id="fabTg"; t.href=tg; t.classList.add("tg","fab2"); t.innerHTML=`<span><span class="l">Join our </span>Telegram<span class="l"> channel</span></span>`; f.after(t); }
 })();
 </script>
 <!-- pop-up ad (shown once per visit, a few seconds after the page loads) -->
