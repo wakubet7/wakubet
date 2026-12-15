@@ -595,6 +595,8 @@ section:not(.alt):is(#tips,#booking-results)>.wrap{background:var(--slip)}
 .form{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
 .form span{width:auto;height:auto;aspect-ratio:1;max-width:34px;font-size:13px}
 .form .empty{grid-column:1/-1}
+/* v26: ticket first on phones */
+@media (max-width:860px){.hero .wrap>.slipwrap{order:-1;margin-bottom:6px}.hero .wrap{padding-top:28px}}
 </style>
 <script>try{var wt=localStorage.getItem("wakubetTheme");if(wt==="dark"||wt==="light")document.documentElement.setAttribute("data-theme",wt)}catch(e){}</script>
 </head>
