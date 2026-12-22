@@ -1,7 +1,7 @@
 <?php
-// Wakubet contact form handler: sends messages to admin@wakubet.com
-$TO   = 'admin@wakubet.com';
-$FROM = 'admin@wakubet.com'; // must be an address on wakubet.com for Hostinger mail()
+// Wakubet contact form handler: sends messages to info@wakubet.com
+$TO   = 'info@wakubet.com';
+$FROM = 'info@wakubet.com'; // must be an address on wakubet.com for Hostinger mail()
 
 $isAjax = isset($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] === 'fetch';
 
@@ -65,4 +65,4 @@ $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 $sent = @mail($TO, $encodedSubject, $body, $headers, '-f' . $FROM);
 
 if ($sent) done(true, 'Thanks, your message has been sent. We usually reply within 24 hours.', $isAjax);
-done(false, 'Sorry, the message could not be sent. Please email admin@wakubet.com directly.', $isAjax);
+done(false, 'Sorry, the message could not be sent. Please email info@wakubet.com directly.', $isAjax);

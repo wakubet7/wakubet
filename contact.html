@@ -138,7 +138,7 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
   </div>
 
   <div class="wrap contact">
-    <form id="contactForm" action="contact.php" method="post" novalidate>
+    <form id="contactForm" action="https://formsubmit.co/info@wakubet.com" method="post" novalidate>
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div class="row2">
         <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80" required></label>
@@ -154,8 +154,10 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
         </select>
       </label>
       <label>Message<textarea name="message" maxlength="4000" required></textarea></label>
-      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <input type="hidden" name="started" id="started">
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="_subject" value="New message from wakubet.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://wakubet.com/contact.html?sent=1">
       <button class="btn" type="submit" id="sendBtn">Send Message</button>
       <p class="note">We only use your email to reply to you.</p>
     </form>
@@ -163,7 +165,7 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
     <aside class="side">
       <div class="box">
         <h2>Email</h2>
-        <p>You can also write to us directly at <a href="mailto:admin@wakubet.com">admin@wakubet.com</a>.</p>
+        <p>You can also write to us directly at <a href="mailto:info@wakubet.com">info@wakubet.com</a>.</p>
       </div>
       <div class="box">
         <h2>Reply Time</h2>
@@ -205,11 +207,10 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
 
 (function(){
   const form=document.getElementById("contactForm"), status=document.getElementById("status"), send=document.getElementById("sendBtn");
-  document.getElementById("started").value=Date.now();
   const show=(ok,msg)=>{status.className="status "+(ok?"ok":"err");status.textContent=msg;status.scrollIntoView({behavior:"smooth",block:"center"});};
   const q=new URLSearchParams(location.search);
   if(q.has("sent")) show(true,"Thanks, your message has been sent. We usually reply within 24 hours.");
-  if(q.has("error")) show(false,"Sorry, the message could not be sent. Please email admin@wakubet.com directly.");
+  if(q.has("error")) show(false,"Sorry, the message could not be sent. Please email info@wakubet.com directly.");
 
   form.addEventListener("submit",async e=>{
     e.preventDefault();
@@ -220,12 +221,15 @@ footer .disc{flex-basis:100%;font-size:13px;color:#8FA098;border-top:1px solid #
     }
     send.disabled=true; send.textContent="Sending…";
     try{
-      const r=await fetch("contact.php",{method:"POST",body:d,headers:{"X-Requested-With":"fetch"}});
+      if(String(d.get("_honey")||"")){show(true,"Thanks, your message has been sent.");send.disabled=false;send.textContent="Send Message";return;}
+      d.set("_replyto",email);
+      const r=await fetch("https://formsubmit.co/ajax/info@wakubet.com",{method:"POST",body:d,headers:{"Accept":"application/json"}});
       const j=await r.json();
-      show(j.ok,j.message);
-      if(j.ok){form.reset();document.getElementById("started").value=Date.now();}
+      const ok=r.ok&&String(j.success)==="true";
+      show(ok, ok?"Thanks, your message has been sent. We usually reply within 24 hours.":"Sorry, the message could not be sent. Please email info@wakubet.com directly.");
+      if(ok) form.reset();
     }catch(err){
-      show(false,"Sorry, the message could not be sent. Please email admin@wakubet.com directly.");
+      show(false,"Sorry, the message could not be sent. Please email info@wakubet.com directly.");
     }
     send.disabled=false; send.textContent="Send Message";
   });
