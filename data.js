@@ -2,10 +2,10 @@
 // today's ticket and bookmaker of the month. Dates use YYYY-MM-DD.
 
 // Today's ticket on the hero. It is also shown automatically as the first booking code card.
-const TICKET = { bookmaker:"1xbet", date:"2026-12-23", bookingCode:"TB2SF", picks:[
-  {time:"18:00", league:"Egypt Premier League", home:"Al Masry", away:"El Gouna", tip:"1 - Al Masry to Win", odds:1.50},
-  {time:"19:00", league:"Saudi Pro League", home:"Al Ahli Jeddah", away:"Al Nassr", tip:"GG - Both Teams to Score - Yes", odds:1.45},
-  {time:"20:30", league:"Turkish Cup", home:"Galatasaray", away:"Musspor", tip:"NG - Both Teams to Score - No", odds:1.94}
+const TICKET = { bookmaker:"1xbet", date:"2026-12-24", bookingCode:"FQCNG", picks:[
+  {time:"18:00", league:"Egypt Premier League", home:"Al Ittihad", away:"ZED FC", tip:"GG - Both Teams to Score - Yes", odds:2.01},
+  {time:"21:00", league:"Egypt Premier League", home:"Petrojet", away:"Modern Sport", tip:"GG - Both Teams to Score - Yes", odds:1.92},
+  {time:"21:00", league:"Egypt Premier League", home:"Ceramica Cleopatra", away:"Al Ahly", tip:"2 - Al Ahly to Win", odds:1.82}
 ]};
 
 // Bookmaker of the month
@@ -180,22 +180,34 @@ const MAIN_LEAGUES = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1
 
 // Upcoming tips. confidence: 1–5. featured: true puts it on the hero betslip.
 const TIPS = [
-  {date:"2026-12-23", time:"13:00", league:"Turkish Cup", home:"Bandirmaspor", away:"Genclerbirligi", tip:"Genclerbirligi Over 1.5", odds:1.33, confidence:3},
-  {date:"2026-12-23", time:"15:00", league:"Turkish Cup", home:"Sivaspor", away:"Samsunspor", tip:"Over 2.5", odds:1.20, confidence:3},
-  {date:"2026-12-23", time:"16:00", league:"Turkish Cup", home:"Erzurumspor", away:"Antalyaspor", tip:"Over 2.5", odds:1.40, confidence:3},
-  {date:"2026-12-23", time:"17:00", league:"Turkish Cup", home:"Karagumruk", away:"Rizespor", tip:"Over 2.5", odds:1.46, confidence:3},
-  {date:"2026-12-23", time:"18:00", league:"Egypt Premier League", home:"Al Masry", away:"El Gouna", tip:"Al Masry to Win", odds:1.52, confidence:3},
-  {date:"2026-12-23", time:"19:00", league:"Botola Pro", home:"RS Berkane", away:"Wydad Temara", tip:"Over 1.5", odds:1.42, confidence:3},
-  {date:"2026-12-23", time:"19:00", league:"Turkish Cup", home:"Alanyaspor", away:"Trabzon FK", tip:"Alanyaspor to Win", odds:1.28, confidence:3},
-  {date:"2026-12-23", time:"20:30", league:"Turkish Cup", home:"Galatasaray", away:"Musspor", tip:"Over 2.5", odds:1.22, confidence:3},
-  {date:"2026-12-23", time:"21:00", league:"Egypt Premier League", home:"Smouha", away:"Pyramids", tip:"Over 1.5", odds:1.44, confidence:3},
-  {date:"2026-12-23", time:"21:00", league:"Egypt Premier League", home:"Zamalek", away:"El Gaish", tip:"DC 1X", odds:1.20, confidence:3},
-  {date:"2026-12-23", time:"21:00", league:"Botola Pro", home:"Maghreb Fez", away:"Moghreb Tetouan", tip:"Maghreb Fez to Win", odds:1.29, confidence:3},
-  {date:"2026-12-23", time:"23:00", league:"Botola Pro", home:"FAR Rabat", away:"Amal Tiznit", tip:"Over 1.5", odds:1.26, confidence:3}
+  {date:"2026-12-24", time:"13:00", league:"I Liqa", home:"Baku Sporting", away:"Gancabasar", tip:"Gancabasar to Win", odds:1.42, confidence:3},
+  {date:"2026-12-24", time:"13:00", league:"I Liqa", home:"Karvan", away:"Sabail", tip:"DC 1X", odds:1.34, confidence:3},
+  {date:"2026-12-24", time:"13:00", league:"Turkish Cup", home:"Gaziantep", away:"Balikesirspor", tip:"Over 2.5", odds:1.29, confidence:3},
+  {date:"2026-12-24", time:"15:00", league:"Turkish Cup", home:"Keciorengucu", away:"Kocaelispor", tip:"DC 12", odds:1.22, confidence:3},
+  {date:"2026-12-24", time:"17:00", league:"Turkish Cup", home:"Goztepe", away:"Corum", tip:"Over 2.5", odds:1.47, confidence:3},
+  {date:"2026-12-24", time:"18:00", league:"Egypt Premier League", home:"Al Ittihad", away:"ZED FC", tip:"Over 1.5", odds:1.51, confidence:3},
+  {date:"2026-12-24", time:"19:00", league:"Turkish Cup", home:"Trabzonspor", away:"Sebat Spor Kulubu", tip:"Trabzonspor Over 2.5", odds:1.26, confidence:3},
+  {date:"2026-12-24", time:"20:30", league:"NBC Premier League", home:"Dodoma Jiji", away:"Young Africans", tip:"Over 2.5", odds:1.63, confidence:3},
+  {date:"2026-12-24", time:"20:30", league:"Turkish Cup", home:"Besiktas", away:"Eskisehirspor", tip:"Over 4.5", odds:1.71, confidence:3},
+  {date:"2026-12-24", time:"21:00", league:"Egypt Premier League", home:"Ceramica Cleopatra", away:"Al Ahly", tip:"Over 1.5", odds:1.30, confidence:3},
+  {date:"2026-12-24", time:"21:00", league:"Egypt Premier League", home:"Petrojet", away:"Modern Sport", tip:"DC X2", odds:1.35, confidence:3},
+  {date:"2026-12-24", time:"21:00", league:"Botola Pro", home:"Raja Casablanca", away:"Wydad Casablanca", tip:"DC X2", odds:1.36, confidence:3}
 ];
 
 // Settled tips. result: "won" | "lost" | "void"
 const RESULTS = [
+  {date:"2026-12-23", league:"Turkish Cup", home:"Bandirmaspor", away:"Genclerbirligi", tip:"Genclerbirligi Over 1.5", odds:1.33, score:"0-2", result:"won"},
+  {date:"2026-12-23", league:"Turkish Cup", home:"Sivaspor", away:"Samsunspor", tip:"Over 2.5", odds:1.20, score:"0-2", result:"lost"},
+  {date:"2026-12-23", league:"Turkish Cup", home:"Erzurumspor", away:"Antalyaspor", tip:"Over 2.5", odds:1.40, score:"6-0", result:"won"},
+  {date:"2026-12-23", league:"Turkish Cup", home:"Karagumruk", away:"Rizespor", tip:"Over 2.5", odds:1.46, score:"2-4", result:"won"},
+  {date:"2026-12-23", league:"Egypt Premier League", home:"Al Masry", away:"El Gouna", tip:"Al Masry to Win", odds:1.52, score:"5-2", result:"won"},
+  {date:"2026-12-23", league:"Botola Pro", home:"RS Berkane", away:"Wydad Temara", tip:"Over 1.5", odds:1.42, score:"1-1", result:"won"},
+  {date:"2026-12-23", league:"Turkish Cup", home:"Alanyaspor", away:"Trabzon FK", tip:"Alanyaspor to Win", odds:1.28, score:"3-2", result:"won"},
+  {date:"2026-12-23", league:"Turkish Cup", home:"Galatasaray", away:"Musspor", tip:"Over 2.5", odds:1.22, score:"7-0", result:"won"},
+  {date:"2026-12-23", league:"Egypt Premier League", home:"Smouha", away:"Pyramids", tip:"Over 1.5", odds:1.44, score:"0-0", result:"lost"},
+  {date:"2026-12-23", league:"Egypt Premier League", home:"Zamalek", away:"El Gaish", tip:"DC 1X", odds:1.20, score:"1-0", result:"won"},
+  {date:"2026-12-23", league:"Botola Pro", home:"Maghreb Fez", away:"Moghreb Tetouan", tip:"Maghreb Fez to Win", odds:1.29, score:"1-0", result:"won"},
+  {date:"2026-12-23", league:"Botola Pro", home:"FAR Rabat", away:"Amal Tiznit", tip:"Over 1.5", odds:1.26, score:"2-0", result:"won"},
   {date:"2026-12-22", league:"Turkish Cup", home:"Konyaspor", away:"Umraniyespor", tip:"Konyaspor to Win", odds:1.39, score:"2-1", result:"won"},
   {date:"2026-12-22", league:"Turkish Cup", home:"Kasimpasa", away:"Malatya", tip:"Kasimpasa to Win", odds:1.20, score:"5-3", result:"won"},
   {date:"2026-12-22", league:"Turkish Cup", home:"Adana", away:"Amedspor", tip:"Amedspor to Win", odds:1.21, score:"1-3", result:"won"},
