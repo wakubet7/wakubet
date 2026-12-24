@@ -21,6 +21,7 @@ const BOOKING_CODES = [
 
 // Booking code results, newest first. result: "won" | "lost"
 const BOOKING_RESULTS = [
+  { bookmaker:"1xbet", date:"2026-12-23", games:3, odds:4.22, code:"TB2SF", result:"won" },
   { bookmaker:"1xbet", date:"2026-12-22", games:3, odds:4.77, code:"HPJGEA", result:"lost" },
   { bookmaker:"1xbet", date:"2026-12-21", games:3, odds:4.52, code:"TMNL2", result:"lost" },
   { bookmaker:"1xbet", date:"2026-12-17", games:3, odds:5.99, code:"VFF58", result:"lost" },
