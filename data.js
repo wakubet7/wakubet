@@ -2,10 +2,10 @@
 // today's ticket and bookmaker of the month. Dates use YYYY-MM-DD.
 
 // Today's ticket on the hero. It is also shown automatically as the first booking code card.
-const TICKET = { bookmaker:"1xbet", date:"2026-12-31", bookingCode:"H2B56", picks:[
-  {time:"16:10", league:"Saudi Pro League", home:"Al Ettifaq", away:"Al Fayha", tip:"1 - Al Ettifaq to Win", odds:1.81},
-  {time:"18:10", league:"Saudi Pro League", home:"Al Kholood", away:"Al Hazem", tip:"1 - Al Kholood to Win", odds:1.89},
-  {time:"20:00", league:"Saudi Pro League", home:"Al Ittihad", away:"Al Taawoun", tip:"1 - Al Ittihad to Win", odds:1.48}
+const TICKET = { bookmaker:"1xbet", date:"2027-01-01", bookingCode:"FF87R", picks:[
+  {time:"18:00", league:"Championship", home:"Bristol City", away:"West Ham", tip:"2 - West Ham to Win", odds:1.70},
+  {time:"18:00", league:"Championship", home:"Norwich City", away:"Lincoln City", tip:"1 - Norwich City to Win", odds:1.65},
+  {time:"18:00", league:"Championship", home:"Birmingham City", away:"Portsmouth", tip:"1 - Birmingham City to Win", odds:1.80}
 ]};
 
 // Bookmaker of the month
@@ -21,6 +21,7 @@ const BOOKING_CODES = [
 
 // Booking code results, newest first. result: "won" | "lost"
 const BOOKING_RESULTS = [
+  { bookmaker:"1xbet", date:"2026-12-31", games:3, odds:5.06, code:"H2B56", result:"lost" },
   { bookmaker:"1xbet", date:"2026-12-30", games:3, odds:5.58, code:"94L7P", result:"lost" },
   { bookmaker:"1xbet", date:"2026-12-29", games:3, odds:7.79, code:"MSLCN", result:"lost" },
   { bookmaker:"1xbet", date:"2026-12-28", games:3, odds:8.12, code:"58QXM", result:"lost" },
@@ -188,22 +189,34 @@ const MAIN_LEAGUES = ["Premier League","La Liga","Serie A","Bundesliga","Ligue 1
 
 // Upcoming tips. confidence: 1–5. featured: true puts it on the hero betslip.
 const TIPS = [
-  {date:"2026-12-31", time:"15:00", league:"Jordan Premier League", home:"Doqarah", away:"Al Ramtha", tip:"DC 12", odds:1.24, confidence:3},
-  {date:"2026-12-31", time:"15:30", league:"Cymru Premier", home:"Airbus UK", away:"Connah's Quay", tip:"Over 1.5", odds:1.26, confidence:3},
-  {date:"2026-12-31", time:"15:30", league:"Cymru Premier", home:"Cardiff Metropolitan", away:"Barry Town", tip:"DC 1X", odds:1.26, confidence:3},
-  {date:"2026-12-31", time:"15:30", league:"Cymru Premier", home:"TNS", away:"Holywell", tip:"Over 3.5", odds:1.23, confidence:3},
-  {date:"2026-12-31", time:"16:10", league:"Saudi Pro League", home:"Al Ettifaq", away:"Al Fayha", tip:"DC 1X", odds:1.25, confidence:3},
-  {date:"2026-12-31", time:"16:15", league:"NBC Premier League", home:"Polisi Tanzania", away:"Simba", tip:"DC 12", odds:1.21, confidence:3},
-  {date:"2026-12-31", time:"17:30", league:"Cymru Premier", home:"Ammanford", away:"Trefelin", tip:"Over 1.5", odds:1.22, confidence:3},
-  {date:"2026-12-31", time:"18:10", league:"Saudi Pro League", home:"Al Kholood", away:"Al Hazem", tip:"DC 1X", odds:1.28, confidence:3},
-  {date:"2026-12-31", time:"20:00", league:"Saudi Pro League", home:"Al Ittihad", away:"Al Taawoun", tip:"Al Taawoun Over 0.5", odds:1.47, confidence:3},
-  {date:"2026-12-31", time:"23:00", league:"Jamaica Premier League", home:"Cavalier", away:"Mount Pleasant", tip:"Mount Pleasant to Win", odds:1.61, confidence:3},
-  {date:"2026-12-31", time:"23:00", league:"Jamaica Premier League", home:"Portmore United", away:"Arnett Gardens", tip:"DC 1X", odds:1.21, confidence:3},
-  {date:"2026-12-31", time:"23:00", league:"Jamaica Premier League", home:"Tivoli Gardens", away:"Tru-Juice", tip:"DC 12", odds:1.25, confidence:3}
+  {date:"2027-01-01", time:"15:30", league:"Championship", home:"Millwall", away:"Wolves", tip:"Over 1.5", odds:1.27, confidence:3},
+  {date:"2027-01-01", time:"17:00", league:"Saudi Pro League", home:"Neom SC", away:"Al Ahli", tip:"Over 1.5", odds:1.22, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"Birmingham City", away:"Portsmouth", tip:"Over 1.5", odds:1.33, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"Bristol City", away:"West Ham", tip:"Over 1.5", odds:1.29, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"Middlesbrough", away:"Preston", tip:"Middlesbrough to Win", odds:1.30, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"Norwich City", away:"Lincoln City", tip:"Over 1.5", odds:1.24, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"Southampton", away:"Cardiff City", tip:"DC 12", odds:1.23, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"Swansea City", away:"Charlton", tip:"Over 1.5", odds:1.21, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"West Brom", away:"Stoke City", tip:"DC 1X", odds:1.32, confidence:3},
+  {date:"2027-01-01", time:"18:00", league:"Championship", home:"Wrexham", away:"Bolton", tip:"DC 1X", odds:1.24, confidence:3},
+  {date:"2027-01-01", time:"19:30", league:"Saudi Pro League", home:"Al Nassr", away:"Al Hilal", tip:"DC 12", odds:1.24, confidence:3},
+  {date:"2027-01-01", time:"23:00", league:"Premier League", home:"Leeds United", away:"Everton", tip:"Over 1.5", odds:1.39, confidence:3}
 ];
 
 // Settled tips. result: "won" | "lost" | "void"
 const RESULTS = [
+  {date:"2026-12-31", league:"Jordan Premier League", home:"Doqarah", away:"Al Ramtha", tip:"DC 12", odds:1.24, score:"1-2", result:"won"},
+  {date:"2026-12-31", league:"Cymru Premier", home:"Airbus UK", away:"Connah's Quay", tip:"Over 1.5", odds:1.26, score:"0-2", result:"won"},
+  {date:"2026-12-31", league:"Cymru Premier", home:"Cardiff Metropolitan", away:"Barry Town", tip:"DC 1X", odds:1.26, score:"4-0", result:"won"},
+  {date:"2026-12-31", league:"Cymru Premier", home:"TNS", away:"Holywell", tip:"Over 3.5", odds:1.23, score:"4-1", result:"won"},
+  {date:"2026-12-31", league:"Saudi Pro League", home:"Al Ettifaq", away:"Al Fayha", tip:"DC 1X", odds:1.25, score:"2-1", result:"won"},
+  {date:"2026-12-31", league:"NBC Premier League", home:"Polisi Tanzania", away:"Simba", tip:"DC 12", odds:1.21, score:"0-2", result:"won"},
+  {date:"2026-12-31", league:"Cymru Premier", home:"Ammanford", away:"Trefelin", tip:"Over 1.5", odds:1.22, score:"1-3", result:"won"},
+  {date:"2026-12-31", league:"Saudi Pro League", home:"Al Kholood", away:"Al Hazem", tip:"DC 1X", odds:1.28, score:"1-3", result:"lost"},
+  {date:"2026-12-31", league:"Saudi Pro League", home:"Al Ittihad", away:"Al Taawoun", tip:"Al Taawoun Over 0.5", odds:1.47, score:"2-2", result:"won"},
+  {date:"2026-12-31", league:"Jamaica Premier League", home:"Cavalier", away:"Mount Pleasant", tip:"Mount Pleasant to Win", odds:1.61, score:"0-0", result:"lost"},
+  {date:"2026-12-31", league:"Jamaica Premier League", home:"Portmore United", away:"Arnett Gardens", tip:"DC 1X", odds:1.21, score:"1-0", result:"won"},
+  {date:"2026-12-31", league:"Jamaica Premier League", home:"Tivoli Gardens", away:"Tru-Juice", tip:"DC 12", odds:1.25, score:"1-1", result:"lost"},
   {date:"2026-12-30", league:"NBC Premier League", home:"Young Africans", away:"Azam FC", tip:"DC 12", odds:1.24, score:"3-1", result:"won"},
   {date:"2026-12-30", league:"Premier League", home:"Coventry City", away:"Brentford", tip:"DC X2", odds:1.21, score:"1-3", result:"won"},
   {date:"2026-12-30", league:"Premier League", home:"Crystal Palace", away:"Bournemouth", tip:"Over 1.5", odds:1.21, score:"0-2", result:"won"},
