@@ -687,6 +687,9 @@ section:not(.alt):is(#tips,#booking-results)>.wrap{background:var(--slip)}
 .ny .slip h2::after{content:" 🎆"}
 @media (max-width:600px){.ny #xmasBar{font-size:13px;padding:7px 40px}.ny .logo::after{right:-24px;top:-9px;font-size:10px}}
 @media (prefers-reduced-motion:reduce){.ny .xlights{animation:none}}
+/* v31: monthly report links on one line (desktop) */
+@media (min-width:901px){.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.arch .lbl{grid-column:1/-1}.arch a{justify-content:center;text-align:center;font-size:15px;padding:12px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (min-width:901px) and (max-width:1120px){.arch a{font-size:13px!important;padding:11px 6px!important}}
 </style>
 <script>try{var wt=localStorage.getItem("wakubetTheme");if(wt==="dark"||wt==="light")document.documentElement.setAttribute("data-theme",wt)}catch(e){}</script>
 </head>
@@ -1084,7 +1087,7 @@ const MONTH_RESULTS = RESULTS.filter(r=>r.date.slice(0,7)===CUR_MONTH);
 $("#resIntro").textContent = `Settled tips for ${monthName(CUR_MONTH)}, newest first. Earlier months are saved in the monthly reports below.`;
 (function(){
   const past=[...new Set(RESULTS.map(r=>r.date.slice(0,7)))].filter(m=>m<CUR_MONTH).sort().reverse();
-  $("#resArchive").innerHTML = past.length ? `<span class="lbl">Monthly results and performance reports</span>`+past.map(m=>`<a class="btn" href="monthly-results.html?m=${m}">${monthName(m)} results and performance report &rarr;</a>`).join("") : "";
+  $("#resArchive").innerHTML = past.length ? `<span class="lbl">Monthly results and performance reports</span>`+past.map(m=>`<a class="btn" href="monthly-results.html?m=${m}">${monthName(m)} results &amp; performance &rarr;</a>`).join("") : "";
 })();
 function fitResults(){
   const box=$("#resScroll"); if(!box) return;
